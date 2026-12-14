@@ -100,7 +100,7 @@
 /* Client names */
 
 .client-row {
-  padding-block: var(--spacing-md) var(--section-gap);
+  padding-block: 72px;
   text-align: center;
 }
 

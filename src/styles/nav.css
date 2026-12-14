@@ -15,13 +15,16 @@
 
 .nav__links {
   display: flex;
+  justify-content: flex-end;
   gap: 72px;
+  width: 742px;
+  color: var(--color-ink-soft);
   font-size: var(--text-nav-link);
   line-height: var(--leading-nav-link);
 }
 
 .nav__links a:hover {
-  color: var(--color-muted);
+  color: var(--color-ink);
 }
 
 .nav__links a[aria-current="page"] {
@@ -35,8 +38,75 @@
   gap: var(--spacing-xs);
 }
 
+/* Free audit: the header call to action, a play tile with two lines of text */
+.nav__audit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 8px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  transition:
+    background-color 0.15s ease,
+    transform var(--motion-press) var(--ease-in-out);
+}
+
+.nav__audit:hover {
+  background: var(--color-surface-tint);
+}
+
+.nav__audit:active {
+  transform: scale(var(--press-scale));
+}
+
+.nav__audit img {
+  width: 50px;
+  height: 50px;
+}
+
+.nav__audit-text {
+  display: grid;
+  gap: 6px;
+  font-weight: 500;
+  line-height: 15px;
+  letter-spacing: -0.29px;
+}
+
+.nav__audit-text strong {
+  color: var(--color-ink-soft);
+  font-size: var(--text-body-md);
+  font-weight: 500;
+}
+
+.nav__audit-text span {
+  color: var(--color-slate);
+  font-size: var(--text-caption);
+}
+
 .nav__toggle {
   display: none;
+}
+
+@media (max-width: 1280px) {
+  .nav__links {
+    justify-content: center;
+    width: auto;
+  }
+}
+
+@media (max-width: 1024px) {
+  .nav__links {
+    gap: var(--spacing-xl);
+  }
+
+  .nav__audit-text span {
+    display: none;
+  }
+
+  .nav__audit img {
+    width: 36px;
+    height: 36px;
+  }
 }
 
 @media (max-width: 760px) {

@@ -1,0 +1,374 @@
+/* Brand guide notebook in the offer panel.
+   It rests on its cover; on hover it flips through the guide's pages (see guide.js).
+   Inner sizes use cqw, so the whole page scales with the frame like a screenshot would. */
+
+.guide-frame {
+  position: relative;
+  width: min(100%, 1040px);
+}
+
+/* Crop marks just outside each corner */
+.guide-frame__marks i {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+}
+
+.guide-frame__marks i::before,
+.guide-frame__marks i::after {
+  content: "";
+  position: absolute;
+  background: rgb(0 0 0 / 0.35);
+}
+
+.guide-frame__marks i::before {
+  width: 10px;
+  height: 1px;
+}
+
+.guide-frame__marks i::after {
+  width: 1px;
+  height: 10px;
+}
+
+.guide-frame__marks i:nth-child(1) { top: -26px; left: -26px; }
+.guide-frame__marks i:nth-child(1)::before { top: 26px; left: 0; }
+.guide-frame__marks i:nth-child(1)::after { top: 0; left: 26px; }
+
+.guide-frame__marks i:nth-child(2) { top: -26px; right: -26px; }
+.guide-frame__marks i:nth-child(2)::before { top: 26px; right: 0; }
+.guide-frame__marks i:nth-child(2)::after { top: 0; right: 26px; }
+
+.guide-frame__marks i:nth-child(3) { bottom: -26px; left: -26px; }
+.guide-frame__marks i:nth-child(3)::before { bottom: 26px; left: 0; }
+.guide-frame__marks i:nth-child(3)::after { bottom: 0; left: 26px; }
+
+.guide-frame__marks i:nth-child(4) { right: -26px; bottom: -26px; }
+.guide-frame__marks i:nth-child(4)::before { right: 0; bottom: 26px; }
+.guide-frame__marks i:nth-child(4)::after { right: 26px; bottom: 0; }
+
+.guide {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  container-type: inline-size;
+  background: #2b0f24;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.07),
+    0 14px 34px -14px rgb(0 0 0 / 0.22);
+}
+
+/* Pages are stacked. Only one shows at a time, cut like turning a page */
+.guide__page {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.guide__page.is-shown {
+  visibility: visible;
+}
+
+.guide__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.guide__cover-logo {
+  position: absolute;
+  bottom: 7%;
+  left: 4.5%;
+  width: auto;
+  height: 16%;
+}
+
+/* Hover: the page dims a little and an "Open guide" pill appears in the middle */
+.guide__shade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  transition: opacity 500ms var(--ease-in-out);
+  pointer-events: none;
+}
+
+.guide__pill {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 11.5px 20px;
+  border-radius: var(--radius-full);
+  background: rgb(0 0 0 / 0.45);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(var(--popover-scale));
+  transition:
+    opacity var(--motion-close) var(--ease-in-out),
+    transform var(--motion-close) var(--ease-in-out);
+  backdrop-filter: blur(12px);
+  pointer-events: none;
+}
+
+.guide:hover .guide__shade,
+.guide:focus-visible .guide__shade {
+  opacity: 0.14;
+}
+
+.guide:hover .guide__pill,
+.guide:focus-visible .guide__pill {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  transition-duration: var(--motion-open);
+}
+
+/* The guide's own interface: a sidebar and a content area */
+.guide__app {
+  display: grid;
+  grid-template-columns: 16% 1fr;
+  background: #1b1b1d;
+  color: #f2f0f4;
+}
+
+.guide__sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6cqw;
+  padding: 1.7cqw 1.2cqw;
+  background: #141415;
+  font-size: 0.85cqw;
+  line-height: 1.3;
+}
+
+.guide__brand {
+  display: grid;
+  gap: 0.15cqw;
+}
+
+.guide__brand strong {
+  font-weight: 500;
+}
+
+.guide__brand span,
+.guide__search,
+.guide__updated {
+  color: #8d8a93;
+}
+
+.guide__search {
+  padding: 0.5cqw 0.6cqw;
+  border: 1px solid #2a2a2d;
+  border-radius: 0.4cqw;
+}
+
+.guide__nav {
+  display: grid;
+  gap: 0.75cqw;
+  color: #a9a6ae;
+}
+
+.guide__updated {
+  margin-top: auto;
+}
+
+/* The sidebar marks the page that is open */
+[data-section="Introduction"] [data-nav="Introduction"],
+[data-section="Logo"] [data-nav="Logo"],
+[data-section="Color"] [data-nav="Color"],
+[data-section="Typography"] [data-nav="Typography"],
+[data-section="Photography"] [data-nav="Photography"],
+[data-section="Applications"] [data-nav="Applications"] {
+  color: #fff;
+  font-weight: 500;
+}
+
+.guide__main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3cqw;
+  padding: 4cqw 3.5cqw;
+  overflow: hidden;
+}
+
+.guide__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 4cqw;
+}
+
+.guide__title {
+  font-size: 1.7cqw;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.guide__copy {
+  max-width: 30cqw;
+  color: #a9a6ae;
+  font-size: 1cqw;
+  line-height: 1.45;
+}
+
+/* Introduction: the cover art behind a big title */
+.guide__intro {
+  justify-content: flex-end;
+  padding: 3.5cqw;
+}
+
+.guide__date {
+  position: absolute;
+  top: 2.5cqw;
+  right: 3cqw;
+  color: rgb(255 255 255 / 0.7);
+  font-size: 0.85cqw;
+}
+
+.guide__display {
+  position: relative;
+  font-size: 8cqw;
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+/* Logo */
+.guide__logos {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.8cqw;
+}
+
+.guide__tile {
+  display: grid;
+  place-items: center;
+  border-radius: 0.5cqw;
+}
+
+.guide__tile img {
+  width: 45%;
+  height: auto;
+}
+
+.guide__tile--plum {
+  grid-row: span 2;
+  background: #4a1b3d;
+}
+
+.guide__tile--plum img {
+  width: 40%;
+}
+
+.guide__tile--ink {
+  background: #2b0f24;
+}
+
+.guide__tile--mauve {
+  background: #6e3a5e;
+}
+
+/* Color */
+.guide__swatches {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 2fr 1.2fr 1.2fr;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 0.8cqw;
+}
+
+.guide__swatch {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.9cqw;
+  border-radius: 0.5cqw;
+  font-size: 0.85cqw;
+}
+
+.guide__swatch--lead { grid-row: span 3; background: #4a1b3d; }
+.guide__swatch--b { background: #6e3a5e; }
+.guide__swatch--c { grid-row: span 2; background: #2b0f24; box-shadow: inset 0 0 0 1px #3a2a36; }
+.guide__swatch--d { grid-row: span 2; background: #f3e6ee; color: #2b0f24; }
+.guide__swatch--e { background: #fff; color: #2b0f24; }
+
+/* Typography */
+.guide__type {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr 1.4fr;
+  align-items: center;
+  gap: 3cqw;
+}
+
+.guide__specimen {
+  font-size: 16cqw;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.guide__scale {
+  display: grid;
+  gap: 1.4cqw;
+  padding-left: 3cqw;
+  border-left: 1px solid #2a2a2d;
+}
+
+.guide__scale-xl { font-size: 4cqw; font-weight: 500; line-height: 1; }
+.guide__scale-lg { font-size: 2.2cqw; font-weight: 500; line-height: 1.1; }
+.guide__scale-md { font-size: 1.1cqw; color: #cfccd4; }
+.guide__scale-sm { font-size: 0.8cqw; color: #8d8a93; }
+
+/* Photography and applications: placeholder frames */
+.guide__photos,
+.guide__apps {
+  display: grid;
+  flex: 1;
+  gap: 0.8cqw;
+}
+
+.guide__photos {
+  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+.guide__photos span:nth-child(-n + 2) {
+  grid-row: span 2;
+}
+
+.guide__apps {
+  grid-template-columns: 1fr 1.6fr 1fr;
+}
+
+.guide__photos span,
+.guide__apps span {
+  border-radius: 0.5cqw;
+  background: linear-gradient(135deg, #3a2a36, #2a2a2d);
+}
+
+.guide__apps span:nth-child(2) {
+  background: linear-gradient(135deg, #6e3a5e, #4a1b3d);
+}
+
+@media (max-width: 760px) {
+  .guide-frame__marks {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide__shade,
+  .guide__pill {
+    transition: none;
+  }
+}

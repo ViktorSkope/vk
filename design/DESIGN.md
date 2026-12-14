@@ -1,5 +1,5 @@
 # VK — Style Reference
-> A product design studio whose site reads like a calm editorial page interrupted by loud pixel art. A warm off-white canvas (`#f5f3f1`) holds cool blue-black ink (`#0f151d`). Headlines are set in Instrument Sans and split into two tones: slate for the setup, ink for the payoff. The interface stays quiet and neutral, with rectangular buttons, small 4px corners and no decoration, so that all the colour comes from the work: saturated pixel characters, pixel patterns and real product screens, shown in a tight mosaic of tiles.
+> A product design studio whose site reads like a calm editorial page interrupted by loud pixel art. A white canvas holds cool blue-black ink (`#0f151d`), soft lilac-grey surfaces and one accent yellow (`#f5b900`) for the main call to action. Headlines are set in Instrument Sans and split into two tones: slate for the setup, ink for the payoff. The interface stays quiet and neutral, with rectangular buttons, small 4px corners and no decoration, so that all the colour comes from the work: saturated pixel characters, pixel patterns and real product screens, shown in a tight mosaic of tiles.
 
 **Theme:** light
 
@@ -11,21 +11,34 @@ Each value below is marked **measured** (sampled from the mockup or assets) or *
 
 ### Interface
 
+Updated 2026-12-13 from the VK Studio Figma file (frame "VK – Your agent-ready product ecosystem"). Values marked **figma** are copied from it.
+
 | Name | Value | Token | Source | Role |
 |---|---|---|---|---|
-| primary | `#0f151d` | `--color-primary` | measured | Primary button fill |
-| primary hover | `#262d37` | `--color-primary-hover` | derived | Primary button hover |
-| ink | `#0f151d` | `--color-ink` | measured | Headline payoff, nav, button text |
-| slate | `#828ca4` | `--color-slate` | measured | Headline setup. Large display text only |
-| body | `#3d4552` | `--color-body` | derived | Running text |
-| muted | `#5f6879` | `--color-muted` | derived | Captions, secondary small text |
-| hairline | `#dedbd5` | `--color-hairline` | derived | Dividers |
-| canvas | `#f5f3f1` | `--color-canvas` | measured | Page background |
-| surface paper | `#ebe8e1` | `--color-surface-paper` | measured | Tiles and chips. Matches the background baked into the pixel art |
-| surface card | `#ffffff` | `--color-surface-card` | measured | Cards on a dark frame |
-| surface dark | `#0f151d` | `--color-surface-dark` | measured | Dark tile frame. Matches the background baked into the product shots |
+| accent | `#f5b900` | `--color-accent` | figma | Primary button fill, current step chip |
+| accent hover | `#e0a900` | `--color-accent-hover` | derived | Primary button hover |
+| primary | `#0f151d` | `--color-primary` | figma | Dark fills, skip link |
+| primary hover | `#262d37` | `--color-primary-hover` | derived | Dark fill hover |
+| ink | `#0f151d` | `--color-ink` | figma | Headline payoff, text on accent |
+| ink soft | `#434e62` | `--color-ink-soft` | figma | Nav links, outline button text, hero pill |
+| slate | `#67748d` | `--color-slate` | figma | Headline setup, hero lead, audit subtitle |
+| body | `#3d4552` | `--color-body` | figma | Footer and running text |
+| muted | `#5f6879` | `--color-muted` | figma | Captions, labels, inactive steps, statements |
+| hairline | `#dcdae3` | `--color-hairline` | figma | Outline buttons, audit link, process grid lines |
+| hairline warm | `#dedbd5` | `--color-hairline-warm` | figma | Footer top border |
+| grid line | `#dbd8e8` | `--color-grid-line` | figma | Lines in the offer panel grid |
+| canvas | `#ffffff` | `--color-canvas` | figma | Page background |
+| surface tint | `#f1f0f6` | `--color-surface-tint` | figma | Offer panel, hero pill, avatar chip, play tile |
+| surface paper | `#eeedf4` | `--color-surface-paper` | figma | Footer, media cells, inactive chips |
+| surface photo | `#ebe8e1` | `--color-surface-photo` | figma | Behind portraits |
+| surface card | `#ffffff` | `--color-surface-card` | figma | Offer strip |
+| surface dark | `#0f151d` → `#242b33` | `--color-surface-dark`, `--color-surface-dark-end` | figma | Problem section gradient, top to bottom |
+| surface dark raised | `#2e333b` | `--color-surface-dark-raised` | figma | Cards on the dark gradient |
+| on dark muted | `#cac9d2` | `--color-on-dark-muted` | figma | Text on the dark gradient |
 | surface map | `#1a1d1b` | `--color-surface-map` | measured | Typing tile. Ingrid's dark map colour |
-| on primary | `#ffffff` | `--color-on-primary` | measured | Text on ink |
+| on primary | `#ffffff` | `--color-on-primary` | figma | Text on ink |
+
+Radii from the same file: 8px (`--radius-sm`, cards, chips, offer strip), 12px (`--radius-md`, buttons, audit link), 16px (`--radius-lg`, offer panel), 24px (`--radius-xl`, avatar chip).
 
 ### Pixel palette
 

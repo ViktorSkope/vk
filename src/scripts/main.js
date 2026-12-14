@@ -6,6 +6,9 @@ import { initContactForm } from "./contact-form.js";
 import { initMedia } from "./media.js";
 import { initTypewriter } from "./typewriter.js";
 import { initSettle } from "./motion.js";
+import { initProcessSteps } from "./process-steps.js";
+import { initGuides } from "./guide.js";
+import { initConnections } from "./connections.js";
 
 initNav();
 initCookieConsent();
@@ -17,6 +20,9 @@ initContactForm();
 initMedia();
 initTypewriter();
 initSettle();
+initProcessSteps();
+initGuides();
+initConnections();
 
 // Arriving from another page's "Lets Talk" (/#contact): make sure the form is in view,
 // even when the browser skips its own jump because the page is still settling.

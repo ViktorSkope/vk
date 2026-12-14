@@ -6,9 +6,10 @@
   height: 44px;
   padding: 0 var(--spacing-lg);
   border: 1px solid transparent;
-  border-radius: var(--radius-default);
+  border-radius: var(--radius-md);
   background: transparent;
   font-family: inherit;
+  font-weight: 500;
   font-size: var(--text-button);
   line-height: var(--leading-button);
   white-space: nowrap;
@@ -22,22 +23,28 @@
   transform: scale(var(--press-scale));
 }
 
+/* The one call to action per view: accent yellow with ink text */
 .btn--primary {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-}
-
-.btn--primary:hover {
-  background: var(--color-primary-hover);
-}
-
-.btn--outline {
-  border-color: var(--color-ink);
+  background: var(--color-accent);
   color: var(--color-ink);
 }
 
+.btn--primary:hover {
+  background: var(--color-accent-hover);
+}
+
+.btn img {
+  width: 17px;
+  height: 17px;
+}
+
+.btn--outline {
+  border-color: var(--color-hairline);
+  color: var(--color-ink-soft);
+}
+
 .btn--outline:hover {
-  background: var(--color-surface-paper);
+  background: var(--color-surface-tint);
 }
 
 .btn--on-dark {
@@ -61,7 +68,14 @@
 .btn--small {
   height: 38px;
   padding: 0 var(--spacing-base);
-  border-radius: var(--radius-default);
+}
+
+/* Hero size */
+.btn--large {
+  height: 65px;
+  padding: 0 var(--spacing-lg);
+  font-size: var(--text-title-md);
+  letter-spacing: -0.015em;
 }
 
 .btn[aria-busy="true"] {

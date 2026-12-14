@@ -1,0 +1,149 @@
+/* "A conversation we keep having", built on Attio's Universal Context block:
+   a framed dark panel, a centred headline, the connections graph stretched across like a nerve,
+   and a row of cells underneath. One type scale: 64 headline, 16 for everything else */
+
+.convo {
+  --convo-line: rgb(255 255 255 / 0.08);
+  padding-inline: var(--page-margin);
+  background: var(--color-surface-dark);
+  color: var(--color-on-dark-muted);
+}
+
+/* Same 1410px frame as How we work above, so the side lines continue */
+.convo__frame {
+  max-width: 1410px;
+  margin-inline: auto;
+  border-inline: 1px solid var(--convo-line);
+}
+
+.convo__head {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-base);
+  padding: 96px var(--page-margin) 0;
+  text-align: center;
+}
+
+.convo__eyebrow {
+  font-size: var(--text-body-md);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.convo h2 {
+  max-width: 980px;
+  color: var(--color-on-primary);
+  font-size: 64px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+/* Short measure, generous leading and balanced lines so the centred text reads easily.
+   The second paragraph is the answer, so it is brighter */
+.convo__lead {
+  display: grid;
+  gap: var(--spacing-base);
+  max-width: 540px;
+  margin-top: var(--spacing-base);
+  font-size: var(--text-title-sm);
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+.convo__lead p:last-child {
+  color: var(--color-on-primary);
+}
+
+/* The network: the connections graph stretched from left to right */
+.convo__network {
+  position: relative;
+  height: clamp(300px, 32vw, 480px);
+  margin-top: var(--spacing-lg);
+  border-bottom: 1px solid var(--convo-line);
+}
+
+.convo__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Cells, like Attio's feature row */
+.convo__cells {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.convo__cells li {
+  display: flex;
+  flex-direction: column;
+  min-height: 224px;
+  padding: var(--spacing-lg);
+  border-right: 1px solid var(--convo-line);
+  font-size: var(--text-body-md);
+  line-height: 1.5;
+}
+
+.convo__cells li:last-child {
+  border-right: 0;
+}
+
+.convo__cells svg {
+  width: 22px;
+  height: 22px;
+  margin-bottom: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.convo__who {
+  margin-top: 72px;
+  color: var(--color-on-primary);
+  font-weight: 500;
+}
+
+@media (max-width: 1024px) {
+  .convo h2 {
+    font-size: 48px;
+  }
+}
+
+@media (max-width: 760px) {
+  .convo__frame {
+    border-inline: 0;
+  }
+
+  .convo__head {
+    padding-top: 72px;
+  }
+
+  .convo h2 {
+    font-size: 36px;
+  }
+
+  .convo__network {
+    margin-top: 0;
+  }
+
+  .convo__cells {
+    grid-template-columns: 1fr;
+  }
+
+  .convo__cells li {
+    min-height: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--convo-line);
+  }
+
+  .convo__who {
+    margin-top: var(--spacing-xl);
+  }
+}
