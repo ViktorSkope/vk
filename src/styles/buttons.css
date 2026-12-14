@@ -54,7 +54,6 @@
   height: 56px;
   padding-inline: var(--spacing-lg);
   font-size: 18px;
-  letter-spacing: -0.015em;
 }
 
 .btn--hero img {
@@ -99,7 +98,6 @@
   height: 65px;
   padding: 0 var(--spacing-lg);
   font-size: var(--text-title-md);
-  letter-spacing: -0.015em;
 }
 
 .btn[aria-busy="true"] {

@@ -57,14 +57,12 @@
   max-width: 755px;
   font-size: var(--text-display-xl);
   line-height: 1.12;
-  letter-spacing: var(--tracking-display);
   text-wrap: balance;
 }
 
 .pain__head h2 span {
   display: block;
   color: var(--color-on-primary);
-  letter-spacing: inherit;
 }
 
 .pain__head p {
@@ -139,7 +137,6 @@
   font-size: var(--text-body-md);
   font-weight: 500;
   line-height: 53.76px;
-  letter-spacing: -0.02em;
 }
 
 .process__chip {
@@ -150,7 +147,6 @@
   font-size: var(--text-caption);
   font-weight: 500;
   line-height: 30px;
-  letter-spacing: -0.01em;
   white-space: nowrap;
 }
 
@@ -159,6 +155,21 @@
   transition:
     color var(--motion-open) var(--ease-in-out),
     background-color var(--motion-open) var(--ease-in-out);
+}
+
+/* Steps you aren't reading fade back, so the current one stands out. Hover brings one halfway up */
+.process__steps a {
+  opacity: 0.4;
+  transition: opacity var(--motion-open) var(--ease-in-out);
+}
+
+.process__steps a:hover,
+.process__steps a:focus-visible {
+  opacity: 0.7;
+}
+
+.process__steps a.is-current {
+  opacity: 1;
 }
 
 .process__steps a:hover h2 {
@@ -216,14 +227,12 @@
   color: var(--color-muted);
   font-size: var(--text-heading-lg);
   line-height: 40px;
-  letter-spacing: -2.4px;
   text-wrap: balance;
 }
 
 .process__statement strong {
   color: var(--color-ink);
   font-weight: 400;
-  letter-spacing: inherit;
 }
 
 .process__pair {
@@ -241,7 +250,6 @@
   font-size: var(--text-title-md);
   font-weight: 500;
   line-height: 1.3;
-  letter-spacing: -0.8px;
   text-wrap: balance;
 }
 
@@ -322,7 +330,6 @@
   .process__statement {
     font-size: var(--text-heading-md);
     line-height: 1.3;
-    letter-spacing: -1px;
   }
 
   .process__pair .process__cell video {

@@ -51,7 +51,7 @@ h2 {
 
 /* Set per element, because an em value would otherwise inherit as a fixed size. Zero specificity, so other rules win */
 :where(body, body *) {
-  letter-spacing: var(--tracking-ui);
+  letter-spacing: var(--tracking);
 }
 
 /* Display style: page titles, big section titles and the closing CTA */
@@ -61,7 +61,6 @@ h1,
 .cta-band h2,
 :is(h1, .section-head h2, .faq h2, .cta-band h2) * {
   font-family: var(--font-display);
-  letter-spacing: var(--tracking-display);
 }
 
 h3 {
@@ -132,10 +131,8 @@ textarea:focus-visible {
 }
 
 /* Pages share objects across navigation. An element keeps one view-transition-name
-   everywhere it appears (the web's version of a shared layoutId), so it moves between pages */
-@view-transition {
-  navigation: auto;
-}
+   everywhere it appears (the web's version of a shared layoutId), so it moves between pages.
+   The opt-in itself (@view-transition) is inline in partials/head.html. */
 
 ::view-transition-group(*) {
   animation-duration: var(--motion-open);
@@ -158,10 +155,6 @@ textarea:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  @view-transition {
-    navigation: none;
   }
 
   .btn:active:not(:disabled),

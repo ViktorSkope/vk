@@ -1,0 +1,478 @@
+/* "Your brand" moodboard: a FigJam-style board where people collect a direction together.
+   Vik drags in a reference, Phil drags in a sticky note and writes on it, You add a sticker,
+   then approve the direction. Loops every 16s.
+   Everything is placed in board units (cqw: 1% of the board's width), so the scene scales as one. */
+/* The board fills its cell edge to edge */
+.process__cell--bleed {
+  padding: 0;
+}
+
+.moodboard {
+  --mb-loop: 16s;
+  --mb-vik: var(--color-avatar-blue);
+  --mb-phil: var(--color-avatar-orange);
+  --mb-you: var(--color-avatar-green);
+  --mb-lift: 0 1.2cqw 2.4cqw rgb(15 21 29 / 0.22);
+  --mb-rest: 0 0.2cqw 0.6cqw rgb(15 21 29 / 0.1);
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 806 / 419;
+  container-type: inline-size;
+  background-color: var(--color-surface-tint);
+  user-select: none;
+}
+
+/* The camera. Everything on the board lives on this stage, which zooms in to follow whoever
+   is acting while the others pass through the shot. It never shows past the board's edges. */
+.mb-stage {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  background-image: radial-gradient(var(--color-grid-line) 1px, transparent 1.4px);
+  background-size: 2.4cqw 2.4cqw;
+  animation-name: mb-camera;
+}
+
+.moodboard .mb-stage {
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Focus: the edges soften while the camera is close */
+.mb-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 70% 75% at 50% 50%, transparent 55%, rgb(241 240 246 / 0.85) 100%);
+}
+
+/* Camera stops: translate(x, y) scale(z) puts a point of the board in the centre of the shot.
+   The loop starts and ends on the left of the board. At 1.8x only the left column is in shot,
+   so the pieces going back to "Ideas" reset off camera and the restart is invisible. */
+@keyframes mb-camera {
+  0%, 100% { transform: translate(0, -28cqw) scale(1.8); }
+  9%, 10% { transform: translate(-60cqw, -14cqw) scale(1.6); }
+  24%, 26% { transform: translate(-56cqw, 0) scale(1.6); }
+  31% { transform: translate(-60cqw, 0) scale(1.6); }
+  42%, 52% { transform: translate(-75cqw, -29cqw) scale(1.9); }
+  56% { transform: translate(-25cqw, -13cqw) scale(1.25); }
+  64%, 67% { transform: translate(-36cqw, 0) scale(1.5); }
+  72%, 79% { transform: translate(-50cqw, 0) scale(1.5); }
+  87% { transform: translate(-3cqw, -27cqw) scale(1.8); }
+}
+
+
+
+.moodboard * {
+  animation-duration: var(--mb-loop);
+  animation-timing-function: var(--ease-in-out);
+  animation-iteration-count: infinite;
+}
+
+/* Plays only while on screen */
+.moodboard:not(.is-playing) * {
+  animation-play-state: paused;
+}
+
+.mb-stage > * {
+  position: absolute;
+  margin: 0;
+}
+
+.mb-label,
+.mb-approve,
+.mb-type span {
+  font-family: var(--font-mono);
+  font-size: 1.15cqw;
+  line-height: 1;
+}
+
+.mb-label {
+  top: 2.6cqw;
+  left: 4cqw;
+  color: var(--color-muted);
+}
+
+.mb-label--loose {
+  left: 78cqw;
+}
+
+/* The frame turns accent once the direction is approved */
+.mb-frame {
+  top: 6.5cqw;
+  left: 4cqw;
+  width: 70.5cqw;
+  height: 43cqw;
+  border-radius: var(--radius-default);
+  background: var(--color-canvas);
+  box-shadow: 0 0 0 1px var(--color-hairline);
+  outline: 0.3cqw solid transparent;
+  outline-offset: 0.4cqw;
+  animation-name: mb-frame;
+}
+
+.mb-approve {
+  top: 1.4cqw;
+  left: 63.5cqw;
+  display: grid;
+  place-items: center;
+  width: 11cqw;
+  height: 3.8cqw;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-default);
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  animation-name: mb-approve;
+}
+
+.mb-approve span {
+  grid-area: 1 / 1;
+}
+
+.mb-approve__idle {
+  animation-name: mb-approve-idle;
+}
+
+.mb-approve__done {
+  opacity: 0;
+  animation-name: mb-approve-done;
+}
+
+/* References */
+.mb-ref {
+  height: auto;
+  border-radius: 0.3cqw;
+  box-shadow: var(--mb-rest);
+}
+
+.mb-ref--call { top: 8cqw; left: 5.5cqw; width: 17cqw; }
+.mb-ref--poster { top: 8cqw; left: 23.5cqw; width: 12cqw; }
+.mb-ref--app { top: 8cqw; left: 37cqw; width: 22cqw; }
+.mb-ref--identity { top: 21.8cqw; left: 37cqw; width: 22cqw; }
+.mb-ref--phone { top: 8cqw; left: 60.5cqw; width: 12.5cqw; }
+
+/* Colour, type and words pulled from the references */
+.mb-swatches {
+  top: 26.8cqw;
+  left: 23.5cqw;
+  display: flex;
+  gap: 0.6cqw;
+}
+
+.mb-swatches span {
+  width: 2.6cqw;
+  height: 2.6cqw;
+  border-radius: 50%;
+  background: var(--sw);
+  box-shadow: inset 0 0 0 1px rgb(15 21 29 / 0.12);
+}
+
+.mb-type {
+  top: 30.6cqw;
+  left: 23.5cqw;
+  display: flex;
+  align-items: baseline;
+  gap: 0.8cqw;
+  color: var(--color-ink);
+  font-size: 3.6cqw;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.mb-type span {
+  color: var(--color-muted);
+}
+
+.mb-word {
+  left: 5.5cqw;
+  height: 2.6cqw;
+  padding-inline: 0.8cqw;
+  display: flex;
+  align-items: center;
+  border-radius: 0.3cqw;
+  font-size: 1.1cqw;
+  font-weight: 500;
+}
+
+.mb-word--1 { top: 39.2cqw; width: 11cqw; background: var(--color-ink); color: var(--color-on-primary); }
+.mb-word--2 { top: 42.4cqw; width: 15cqw; background: var(--color-surface-paper); color: var(--color-ink); }
+.mb-word--3 { top: 45.6cqw; width: 22cqw; background: #c9ef1f; color: var(--color-ink); }
+
+/* Sticky notes */
+.mb-sticky {
+  padding: 0.9cqw;
+  color: var(--color-ink);
+  font-size: 1.05cqw;
+  font-weight: 500;
+  line-height: 1.25;
+  box-shadow: var(--mb-rest);
+}
+
+.mb-sticky--green { top: 26.8cqw; left: 5.5cqw; width: 8.5cqw; height: 8.5cqw; background: #c8f0b8; rotate: -3deg; }
+.mb-sticky--pink { top: 28cqw; left: 15cqw; width: 7cqw; height: 7cqw; background: #ffc9e8; rotate: 3deg; }
+.mb-sticky--yellow { top: 24cqw; left: 61cqw; width: 10cqw; height: 10cqw; background: #ffe27a; }
+
+/* Stickers: a white die-cut edge and a small shadow */
+.mb-sticker {
+  width: 3.4cqw;
+  height: 3.4cqw;
+  filter: drop-shadow(0 0.2cqw 0.3cqw rgb(15 21 29 / 0.25));
+}
+
+.mb-sticker svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke: var(--color-canvas);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.mb-sticker--heart svg,
+.mb-tray .mb-sticker:first-child svg { fill: var(--color-pixel-coral); }
+.mb-sticker--star svg,
+.mb-sticker--tray-star svg { fill: var(--color-accent); }
+
+.mb-sticker--plus {
+  display: grid;
+  place-items: center;
+  border: 0.3cqw solid var(--color-canvas);
+  border-radius: 50%;
+  background: var(--color-pixel-blue);
+  color: var(--color-on-primary);
+  font-size: 1.3cqw;
+  font-weight: 500;
+}
+
+.mb-stage > .mb-sticker--plus { top: 21.5cqw; left: 18.5cqw; rotate: -8deg; }
+.mb-stage > .mb-sticker--star { top: 34.6cqw; left: 56.5cqw; rotate: 10deg; }
+
+/* The sticker tray in "Ideas" */
+.mb-tray {
+  top: 43cqw;
+  left: 78cqw;
+  width: 14cqw;
+  height: 5.4cqw;
+  border-radius: 2.7cqw;
+  background: var(--color-canvas);
+  box-shadow: var(--mb-rest);
+}
+
+.mb-tray .mb-sticker {
+  position: absolute;
+  top: 1cqw;
+}
+
+.mb-tray .mb-sticker:nth-child(1) { left: 1.2cqw; }
+.mb-tray .mb-sticker:nth-child(2) { left: 5.3cqw; }
+.mb-tray .mb-sticker:nth-child(3) { left: 9.4cqw; }
+
+/* The three pieces people drag in. Each rests where it lands; the animation starts it in "Ideas" */
+.mb-drag {
+  outline: 0.25cqw solid transparent;
+  outline-offset: 0.2cqw;
+}
+
+.mb-drag--ref {
+  --dx: 20.5cqw;
+  --dy: 11cqw;
+  --mb-hand: var(--mb-vik);
+  animation-name: mb-drag-ref;
+}
+
+.mb-drag--sticky {
+  --dx: 22cqw;
+  --dy: -18cqw;
+  --mb-hand: var(--mb-phil);
+  rotate: 0deg;
+  animation-name: mb-drag-sticky;
+}
+
+.mb-drag--sticky span {
+  display: block;
+  clip-path: inset(0 100% 0 0);
+  animation-name: mb-write;
+}
+
+.mb-drag--heart {
+  --dx: 23.4cqw;
+  --dy: 37.8cqw;
+  --mb-hand: var(--mb-you);
+  top: 6.2cqw;
+  left: 55.8cqw;
+  outline: 0;
+  animation-name: mb-drag-heart;
+}
+
+/* Cursors, FigJam style: a coloured arrow with a name tag */
+.mb-cursor {
+  top: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.mb-cursor__arrow {
+  width: 1.6cqw;
+  height: auto;
+  transform-origin: 1px 1px;
+  fill: var(--mb-hand);
+  stroke: var(--color-canvas);
+  stroke-width: 1.2;
+  filter: drop-shadow(0 1px 1px rgb(15 21 29 / 0.2));
+}
+
+.mb-cursor__name {
+  margin: 1.6cqw 0 0 -0.2cqw;
+  padding: 0.25em 0.5em;
+  border-radius: var(--radius-default);
+  background: var(--mb-hand);
+  color: var(--color-on-primary);
+  font-size: 1.1cqw;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.mb-cursor--vik { --mb-hand: var(--mb-vik); animation-name: mb-cursor-vik; }
+.mb-cursor--phil { --mb-hand: var(--mb-phil); animation-name: mb-cursor-phil; }
+.mb-cursor--you { --mb-hand: var(--mb-you); animation-name: mb-cursor-you; }
+.mb-cursor--vik .mb-cursor__arrow { animation-name: mb-press-vik; }
+.mb-cursor--phil .mb-cursor__arrow { animation-name: mb-press-phil; }
+.mb-cursor--you .mb-cursor__arrow { animation-name: mb-press-you; }
+
+/* Vik: drags the phone reference from Ideas onto the board */
+@keyframes mb-cursor-vik {
+  0%, 100% { transform: translate(96cqw, 54cqw); }
+  7%, 10% { transform: translate(87cqw, 25cqw); }
+  24%, 27% { transform: translate(66.5cqw, 14cqw); }
+  36% { transform: translate(72cqw, 40cqw); }
+  88% { transform: translate(73.5cqw, 41cqw); }
+}
+
+@keyframes mb-press-vik {
+  0%, 8.5%, 26%, 100% { transform: scale(1); }
+  9.5%, 24% { transform: scale(0.85); }
+}
+
+@keyframes mb-drag-ref {
+  0%, 9.5%, 95%, 100% { transform: translate(var(--dx), var(--dy)); outline-color: transparent; box-shadow: var(--mb-rest); }
+  10% { transform: translate(var(--dx), var(--dy)); outline-color: var(--mb-hand); box-shadow: var(--mb-lift); }
+  24% { transform: translate(0, 0); outline-color: var(--mb-hand); box-shadow: var(--mb-lift); }
+  26% { transform: translate(0, 0); outline-color: transparent; box-shadow: var(--mb-rest); }
+  90% { transform: translate(0, 0); opacity: 1; }
+  94% { transform: translate(0, 0); opacity: 0; }
+  95% { opacity: 0; }
+}
+
+/* Phil: drags a sticky note onto the board, then writes on it */
+@keyframes mb-cursor-phil {
+  0%, 100% { transform: translate(48cqw, 56cqw); }
+  14% { transform: translate(60cqw, 46cqw); }
+  22%, 25% { transform: translate(88cqw, 8.5cqw); }
+  40%, 42% { transform: translate(66cqw, 26.5cqw); }
+  46% { transform: translate(64cqw, 27.5cqw); }
+  50% { transform: translate(68cqw, 29cqw); }
+  58% { transform: translate(46cqw, 44cqw); }
+  88% { transform: translate(47.5cqw, 45cqw); }
+}
+
+@keyframes mb-press-phil {
+  0%, 23.5%, 41.5%, 100% { transform: scale(1); }
+  24.5%, 40% { transform: scale(0.85); }
+}
+
+@keyframes mb-drag-sticky {
+  0%, 24.5%, 95%, 100% { transform: translate(var(--dx), var(--dy)); outline-color: transparent; box-shadow: var(--mb-rest); }
+  25% { transform: translate(var(--dx), var(--dy)); outline-color: var(--mb-hand); box-shadow: var(--mb-lift); }
+  40% { transform: translate(0, 0); outline-color: var(--mb-hand); box-shadow: var(--mb-lift); }
+  41.5% { transform: translate(0, 0); outline-color: transparent; box-shadow: var(--mb-rest); }
+  90% { transform: translate(0, 0); opacity: 1; }
+  94% { transform: translate(0, 0); opacity: 0; }
+  95% { opacity: 0; }
+}
+
+@keyframes mb-write {
+  0%, 43%, 95%, 100% { clip-path: inset(0 100% 0 0); }
+  52%, 94% { clip-path: inset(0 0 0 0); }
+}
+
+/* You: drop a heart sticker on a reference, then approve the direction */
+@keyframes mb-cursor-you {
+  0%, 44%, 100% { transform: translate(20cqw, 56cqw); }
+  52%, 54% { transform: translate(80.9cqw, 45.7cqw); }
+  64%, 66% { transform: translate(57.5cqw, 7.9cqw); }
+  71%, 73.6% { transform: translate(69cqw, 3.3cqw); }
+  80% { transform: translate(42cqw, 30cqw); }
+  88% { transform: translate(43.5cqw, 31.5cqw); }
+}
+
+@keyframes mb-press-you {
+  0%, 53%, 65.5%, 72%, 73.6%, 100% { transform: scale(1); }
+  54%, 64%, 72.8% { transform: scale(0.85); }
+}
+
+@keyframes mb-drag-heart {
+  0%, 54%, 95%, 100% { transform: translate(var(--dx), var(--dy)) scale(1); }
+  54.5% { transform: translate(var(--dx), var(--dy)) scale(1.15); }
+  64% { transform: translate(0, 0) scale(1.15); }
+  65% { transform: translate(0, 0) scale(0.92); }
+  66% { transform: translate(0, 0) scale(1); opacity: 1; }
+  90% { transform: translate(0, 0); opacity: 1; }
+  94% { transform: translate(0, 0); opacity: 0; }
+  95% { opacity: 0; }
+}
+
+@keyframes mb-approve {
+  0%, 73.6%, 84%, 100% { border-color: var(--color-hairline); background: var(--color-canvas); }
+  74.6%, 80% { border-color: var(--color-accent); background: var(--color-accent); }
+}
+
+@keyframes mb-approve-idle {
+  0%, 73.6%, 84%, 100% { opacity: 1; }
+  74.6%, 80% { opacity: 0; }
+}
+
+@keyframes mb-approve-done {
+  0%, 73.6%, 84%, 100% { opacity: 0; }
+  74.6%, 80% { opacity: 1; }
+}
+
+@keyframes mb-frame {
+  0%, 73.6%, 84%, 100% { outline-color: transparent; }
+  74.6%, 80% { outline-color: var(--color-accent); }
+}
+
+/* Reduced motion: the finished, approved board, without people moving around it */
+@media (prefers-reduced-motion: reduce) {
+  .moodboard * {
+    animation: none !important;
+  }
+
+  .mb-cursor,
+  .mb-vignette,
+  .mb-approve__idle {
+    display: none;
+  }
+
+  .mb-drag--sticky span {
+    clip-path: none;
+  }
+
+  .mb-approve {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+  }
+
+  .mb-approve__done {
+    opacity: 1;
+  }
+
+  .mb-frame {
+    outline-color: var(--color-accent);
+  }
+}

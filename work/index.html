@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Work – VK</title>
-    <meta name="description" content="See how VK helps companies create, adapt and redesign digital products, with case studies covering the challenge, the approach and the results." />
+    <title>Made by us – VK</title>
+    <meta name="description" content="Selected work by VK, measured by results: client work, a concept study, and our own brand, built in public." />
     <!-- @include head -->
   </head>
   <body>
@@ -12,14 +12,27 @@
 
     <main id="main">
       <section class="page-hero container">
-        <h1><span class="slate">Products we have shaped,</span> and what changed for the companies behind them.</h1>
+        <h1><span class="slate">Made by us.</span> Selected work, measured by results.</h1>
+        <p class="page-hero__lead">Client work, a concept study, and our own brand, built in public.</p>
       </section>
 
-      <section class="section container" aria-label="Projects">
+      <section class="section container">
+        <figure class="quote">
+          <blockquote>“Establishing a cohesive design system positioned our teams not only for immediate delivery, but also for scalable, future growth.”</blockquote>
+          <figcaption><a href="https://www.linkedin.com/in/bea-walden/" target="_blank" rel="noopener">Bea Walden</a>, Founder, Art with Everyone</figcaption>
+        </figure>
+      </section>
+
+      <section class="section container" aria-labelledby="our-work-title">
+        <div class="section-head">
+          <h2 id="our-work-title">Our work</h2>
+        </div>
+
         <div class="filter-bar" role="group" aria-label="Filter projects">
           <button type="button" class="btn btn--outline btn--small" data-filter="all" aria-pressed="true">All</button>
           <button type="button" class="btn btn--outline btn--small" data-filter="product" aria-pressed="false">Product</button>
           <button type="button" class="btn btn--outline btn--small" data-filter="platform" aria-pressed="false">Platform</button>
+          <button type="button" class="btn btn--outline btn--small" data-filter="concept" aria-pressed="false">Concept</button>
           <button type="button" class="btn btn--outline btn--small" data-filter="brand" aria-pressed="false">Brand</button>
         </div>
 
@@ -47,10 +60,10 @@
               </div>
               <p class="work-card__meta">Platform · Internal tooling</p>
               <h3>Watchson</h3>
-              <p>Only 2–3 of 75 developers kept their skills updated through forms. In a controlled study, 95% created profiles and kept using the platform.</p>
+              <p>Only 2 to 3 of 75 developers kept their skills updated through forms. In a controlled study, 95% created profiles and kept using the platform.</p>
             </a>
           </li>
-          <li data-category="product">
+          <li data-category="concept">
             <a href="/work/whirl/" class="work-card">
               <div style="view-transition-name: project-whirl" class="media-stage media-stage--full media-stage--card">
                 <video data-autoplay muted loop playsinline preload="none" poster="/images/work/whirl-card-poster.webp" width="1268" height="656" aria-hidden="true">
@@ -63,8 +76,18 @@
               <p>An AI assistant concept that helps people pick where to eat by sorting cards instead of setting filters.</p>
             </a>
           </li>
-          <li data-category="product">
-            <a href="/work/sample-project/" class="work-card">
+          <li data-category="brand">
+            <a href="/work/whirl/#identity" class="work-card">
+              <div class="media-stage media-stage--full media-stage--card">
+                <img src="/images/work/whirl-identity.webp" width="900" height="616" loading="lazy" alt="" />
+              </div>
+              <p class="work-card__meta">Brand · Logo and identity</p>
+              <h3>Whirl identity</h3>
+              <p>The name, mark and app icon for Whirl, built to work as small as a phone screen.</p>
+            </a>
+          </li>
+          <li data-category="concept">
+            <a href="/work/liliworld/" class="work-card">
               <div style="view-transition-name: project-liliworld" class="media-stage media-stage--full media-stage--card">
                 <img src="/images/work/liliworld-card.webp" width="1600" height="1013" loading="lazy" alt="" />
               </div>
@@ -74,51 +97,25 @@
             </a>
           </li>
           <li data-category="brand">
-            <a href="/work/sample-project/" class="work-card">
-              <div class="placeholder">Image placeholder</div>
-              <p class="work-card__meta">Brand · [Industry]</p>
-              <h3>[Project name]</h3>
-              <p>[One line on the measurable result for this client.]</p>
-            </a>
-          </li>
-          <li data-category="platform">
-            <a href="/work/sample-project/" class="work-card">
-              <div class="placeholder">Image placeholder</div>
-              <p class="work-card__meta">Platform · [Industry]</p>
-              <h3>[Project name]</h3>
-              <p>[One line on the measurable result for this client.]</p>
-            </a>
-          </li>
-          <li data-category="product" data-more hidden>
-            <a href="/work/sample-project/" class="work-card">
-              <div class="placeholder">Image placeholder</div>
-              <p class="work-card__meta">Product · [Industry]</p>
-              <h3>[Project name]</h3>
-              <p>[One line on the measurable result for this client.]</p>
-            </a>
-          </li>
-          <li data-category="platform" data-more hidden>
-            <a href="/work/sample-project/" class="work-card">
-              <div class="placeholder">Image placeholder</div>
-              <p class="work-card__meta">Platform · [Industry]</p>
-              <h3>[Project name]</h3>
-              <p>[One line on the measurable result for this client.]</p>
-            </a>
-          </li>
-          <li data-category="brand" data-more hidden>
-            <a href="/work/sample-project/" class="work-card">
-              <div class="placeholder">Image placeholder</div>
-              <p class="work-card__meta">Brand · [Industry]</p>
-              <h3>[Project name]</h3>
-              <p>[One line on the measurable result for this client.]</p>
+            <a href="/work/vk/" class="work-card">
+              <div class="placeholder">[VK recipe book]</div>
+              <p class="work-card__meta">Built in public · Our own brand, ongoing</p>
+              <h3>VK</h3>
+              <p>Our own recipe book, made first and used for everything on this site. Follow the build week by week.</p>
             </a>
           </li>
         </ul>
-
-        <div class="load-more">
-          <button type="button" class="btn btn--outline" data-load-more="#work-list">Load more projects</button>
-        </div>
         <p class="visually-hidden" role="status" data-load-status></p>
+      </section>
+
+      <section class="section container">
+        <div class="section-head section-head--split">
+          <h2><span class="slate">Know someone whose brand looks different everywhere?</span> Send them this page.</h2>
+          <div>
+            <p>Each month we share one problem we've just solved, with the example attached. This month it's our own brand, built in public.</p>
+            <a href="/work/vk/" class="btn btn--outline">Follow the build</a>
+          </div>
+        </div>
       </section>
 
       <!-- @include cta -->

@@ -42,8 +42,8 @@
   --font-display: 'Instrument Sans', system-ui, sans-serif;
   --font-ui: 'Instrument Sans', system-ui, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, Consolas, monospace;
-  --tracking-display: -0.05em;
-  --tracking-ui: -0.02em;
+  /* One tracking for all type: -2% of each element's own size */
+  --tracking: -0.02em;
   --text-display-mega: 70px;
   --text-lead-lg: 24px;
   --leading-lead-lg: 1.125;
