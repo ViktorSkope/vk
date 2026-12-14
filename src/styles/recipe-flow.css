@@ -1,0 +1,77 @@
+/* "Your recipe book": the guide's pages travel diagonally from bottom left to top right,
+   evenly spaced, each a step behind the one before. The page crossing the centre comes into
+   focus. Both ends of the path are off the board, so the loop never shows a seam.
+   Positions are in board units (cqw), so the scene scales with the cell. */
+.recipe-flow {
+  --rf-page: 3s;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 806 / 419;
+  container-type: inline-size;
+  background-color: var(--color-surface-tint);
+  background-image: radial-gradient(var(--color-grid-line) 1px, transparent 1.4px);
+  background-size: 2.4cqw 2.4cqw;
+}
+
+.rf-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 52cqw;
+  animation: rf-flow calc(var(--rf-page) * var(--n, 7)) linear infinite;
+  animation-delay: calc(var(--rf-page) * (var(--n, 7) - 1 - var(--i)) * -1);
+  will-change: transform;
+}
+
+.recipe-flow:not(.is-playing) .rf-card {
+  animation-play-state: paused;
+}
+
+.rf-sheet {
+  border-radius: 0.6cqw;
+  pointer-events: none;
+}
+
+/* Pages off the centre sit back a little */
+.rf-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-surface-tint);
+  opacity: 0.25;
+  animation: rf-focus calc(var(--rf-page) * var(--n, 7)) linear infinite;
+  animation-delay: calc(var(--rf-page) * (var(--n, 7) - 1 - var(--i)) * -1);
+}
+
+.recipe-flow:not(.is-playing) .rf-sheet::after {
+  animation-play-state: paused;
+}
+
+/* The path: from below the board on the left to above it on the right.
+   Pages lower on the path are nearer, so they sit on top. */
+@keyframes rf-flow {
+  0% { transform: translate(-32cqw, 52cqw) scale(0.9); z-index: 100; }
+  50% { transform: translate(24cqw, 13.5cqw) scale(1.04); z-index: 50; }
+  100% { transform: translate(80cqw, -25cqw) scale(0.9); z-index: 0; }
+}
+
+@keyframes rf-focus {
+  0%, 30% { opacity: 0.25; }
+  45%, 55% { opacity: 0; }
+  70%, 100% { opacity: 0.25; }
+}
+
+.rf-sheet {
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.08),
+    0 1.6cqw 3.2cqw -1.2cqw rgb(15 21 29 / 0.35);
+}
+
+/* Reduced motion: the pages rest as a still diagonal fan */
+@media (prefers-reduced-motion: reduce) {
+  .rf-card,
+  .rf-sheet::after {
+    animation-play-state: paused !important;
+  }
+}
