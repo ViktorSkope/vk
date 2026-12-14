@@ -1,6 +1,6 @@
 /* "Your brand" moodboard: a FigJam-style board where people collect a direction together.
    Vik drags in a reference, Phil drags in a sticky note and writes on it, You add a sticker,
-   then approve the direction. Loops every 16s.
+   then approve the direction. Loops every 11s.
    Everything is placed in board units (cqw: 1% of the board's width), so the scene scales as one. */
 /* The board fills its cell edge to edge */
 .process__cell--bleed {
@@ -8,7 +8,7 @@
 }
 
 .moodboard {
-  --mb-loop: 16s;
+  --mb-loop: 11s;
   --mb-vik: var(--color-avatar-blue);
   --mb-phil: var(--color-avatar-orange);
   --mb-you: var(--color-avatar-green);
