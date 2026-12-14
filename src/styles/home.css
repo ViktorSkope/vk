@@ -2,7 +2,7 @@
 
 /* Offer panel: a gridded tint panel with the offer strip and one featured project */
 .showcase {
-  padding: var(--spacing-lg) var(--page-margin);
+  padding: var(--spacing-lg) 40px;
 }
 
 .showcase__panel {
@@ -30,8 +30,6 @@
 }
 
 .showcase__stage {
-  display: grid;
-  place-items: center;
   padding: 64px 120px;
 }
 
@@ -286,6 +284,10 @@
 }
 
 @media (max-width: 760px) {
+  .showcase {
+    padding-inline: var(--page-margin);
+  }
+
   .showcase__stage {
     padding: var(--spacing-base) 0 0;
   }

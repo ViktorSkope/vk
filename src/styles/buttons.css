@@ -38,6 +38,30 @@
   height: 17px;
 }
 
+/* White with a stronger border, as in the hero */
+.btn--secondary {
+  border-color: #b9bcc6;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+.btn--secondary:hover {
+  background: var(--color-surface-tint);
+}
+
+/* Hero buttons: 56px tall, 18px label */
+.btn--hero {
+  height: 56px;
+  padding-inline: var(--spacing-lg);
+  font-size: 18px;
+  letter-spacing: -0.015em;
+}
+
+.btn--hero img {
+  width: 18px;
+  height: 18px;
+}
+
 .btn--outline {
   border-color: var(--color-hairline);
   color: var(--color-ink-soft);

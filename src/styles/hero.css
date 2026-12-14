@@ -1,38 +1,16 @@
+/* Hero: a left-aligned two-line headline, then a support row with the lead on the left
+   and the calls to action on the right, split by a hairline */
+/* Full width between the header margins, like the header itself */
 .hero {
-  padding-top: 80px;
-  text-align: center;
+  padding: 80px var(--page-margin) 40px;
 }
 
-/* Two labels in one notched pill. The shape is the Figma union, drawn as an image */
-.hero__pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  width: 246px;
-  height: 41px;
-  margin-block: var(--spacing-base);
-  padding-inline: 6px;
-  background: url("/images/home/pill-union.svg") center / 100% 100% no-repeat;
-  color: var(--color-ink-soft);
-  font-size: var(--text-title-md);
-  font-weight: 500;
-  line-height: 27px;
-}
-
-.hero__pill span {
-  padding: 4px 8px;
-}
-
-.hero__pill span + span {
-  padding-left: 4px;
-}
-
-/* Two lines: the setup in slate, then the payoff in ink. Scales with the window */
 .hero__title {
-  font-size: min(var(--text-display-mega), 5.5vw);
+  padding-bottom: var(--spacing-lg);
+  font-size: min(88px, 5.6vw);
   font-weight: 500;
-  line-height: 1.08;
-  text-wrap: balance;
+  line-height: 1.045;
+  letter-spacing: -0.05em;
 }
 
 .hero__title-setup {
@@ -42,52 +20,50 @@
 
 .hero__title-payoff {
   display: block;
-  font-size: 0.983em;
-  line-height: 1.05;
+  color: var(--color-ink);
 }
 
-/* Sized in em so the chip scales with the headline */
-.hero__chip {
+/* Two overlapping faces, sized in em so they scale with the headline (72px at 88px) */
+.hero__faces {
   display: inline-flex;
-  gap: 4px;
-  height: 0.727em;
-  margin: 0.06em -0.2em 0 -0.18em;
-  padding-inline: 4px;
-  border-radius: var(--radius-xl);
-  background: var(--color-surface-tint);
+  margin-inline: 0.03em;
   vertical-align: -0.12em;
-  align-items: center;
 }
 
-.hero__chip img {
-  width: 0.654em;
-  height: 0.64em;
-  border-radius: var(--radius-xl);
+.hero__faces img {
+  width: 0.818em;
+  height: 0.818em;
+  border: 3px solid var(--color-canvas);
+  border-radius: 50%;
   background: var(--color-surface-photo);
   object-fit: cover;
 }
 
-.hero__lead {
-  max-width: 1094px;
-  margin-top: var(--spacing-base);
-  margin-inline: auto;
-  color: var(--color-slate);
-  font-size: var(--text-lead-lg);
-  font-weight: 500;
-  line-height: var(--leading-lead-lg);
-  text-wrap: balance;
+.hero__faces img + img {
+  margin-left: -0.16em;
 }
 
-.hero__actions .btn--primary {
-  min-width: 205px;
+.hero__support {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
+  padding-top: var(--spacing-xl);
+  border-top: 1px solid var(--color-hairline);
+}
+
+.hero__lead {
+  max-width: 600px;
+  color: #3d4552;
+  font-size: var(--text-lead-lg);
+  line-height: 34px;
+  letter-spacing: -0.5px;
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: var(--spacing-sm);
-  padding-block: var(--spacing-xxl) var(--spacing-lg);
 }
 
 @media (max-width: 1024px) {
@@ -95,27 +71,33 @@
     padding-top: 48px;
   }
 
-  .hero__title {
-    font-size: min(var(--text-display-xl), 6vw);
+  .hero__support {
+    flex-direction: column;
   }
 }
 
 @media (max-width: 760px) {
   .hero {
     padding-top: var(--spacing-lg);
+    padding-bottom: var(--spacing-base);
   }
 
   .hero__title {
-    font-size: 36px;
+    font-size: 40px;
+    letter-spacing: -0.04em;
+  }
+
+  .hero__faces img {
+    border-width: 2px;
   }
 
   .hero__lead {
     font-size: var(--text-title-sm);
-    line-height: var(--leading-title-sm);
+    line-height: 1.45;
   }
 
-  .hero__actions .btn--large {
-    height: 52px;
-    font-size: var(--text-body-md);
+  .hero__actions,
+  .hero__actions .btn {
+    width: 100%;
   }
 }

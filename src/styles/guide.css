@@ -4,54 +4,13 @@
 
 .guide-frame {
   position: relative;
-  width: min(100%, 1040px);
 }
-
-/* Crop marks just outside each corner */
-.guide-frame__marks i {
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  pointer-events: none;
-}
-
-.guide-frame__marks i::before,
-.guide-frame__marks i::after {
-  content: "";
-  position: absolute;
-  background: rgb(0 0 0 / 0.35);
-}
-
-.guide-frame__marks i::before {
-  width: 10px;
-  height: 1px;
-}
-
-.guide-frame__marks i::after {
-  width: 1px;
-  height: 10px;
-}
-
-.guide-frame__marks i:nth-child(1) { top: -26px; left: -26px; }
-.guide-frame__marks i:nth-child(1)::before { top: 26px; left: 0; }
-.guide-frame__marks i:nth-child(1)::after { top: 0; left: 26px; }
-
-.guide-frame__marks i:nth-child(2) { top: -26px; right: -26px; }
-.guide-frame__marks i:nth-child(2)::before { top: 26px; right: 0; }
-.guide-frame__marks i:nth-child(2)::after { top: 0; right: 26px; }
-
-.guide-frame__marks i:nth-child(3) { bottom: -26px; left: -26px; }
-.guide-frame__marks i:nth-child(3)::before { bottom: 26px; left: 0; }
-.guide-frame__marks i:nth-child(3)::after { bottom: 0; left: 26px; }
-
-.guide-frame__marks i:nth-child(4) { right: -26px; bottom: -26px; }
-.guide-frame__marks i:nth-child(4)::before { right: 0; bottom: 26px; }
-.guide-frame__marks i:nth-child(4)::after { right: 26px; bottom: 0; }
 
 .guide {
   position: relative;
   display: block;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 1558 / 751;
+  border-radius: var(--radius-sm);
   overflow: hidden;
   container-type: inline-size;
   background: #2b0f24;
@@ -358,12 +317,6 @@
 
 .guide__apps span:nth-child(2) {
   background: linear-gradient(135deg, #6e3a5e, #4a1b3d);
-}
-
-@media (max-width: 760px) {
-  .guide-frame__marks {
-    display: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
