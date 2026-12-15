@@ -323,3 +323,239 @@
     transition: none;
   }
 }
+
+/* Blindspot guide: the same notebook, in Blindspot's brand. Light pages, Outfit,
+   lime #DAFF5C, lilac #E4D1FE, plum #472B4E and ink #172221 (from their brand deck) */
+.guide--blindspot {
+  --bs-ink: #172221;
+  --bs-slate: #606a69;
+  --bs-mist: #d2d5d4;
+  --bs-paper: #f3f4f4;
+  --bs-lime: #daff5c;
+  --bs-lilac: #e4d1fe;
+  background: var(--bs-ink);
+  font-family: 'Outfit', var(--font-ui);
+}
+
+.guide--blindspot .guide__app {
+  background: #fff;
+  color: var(--bs-ink);
+}
+
+.guide--blindspot .guide__sidebar {
+  background: var(--bs-paper);
+}
+
+.guide--blindspot .guide__brand span,
+.guide--blindspot .guide__search,
+.guide--blindspot .guide__updated,
+.guide--blindspot .guide__nav,
+.guide--blindspot .guide__copy,
+.guide--blindspot .guide__scale-sm {
+  color: var(--bs-slate);
+}
+
+.guide--blindspot .guide__search {
+  border-color: var(--bs-mist);
+  background: #fff;
+}
+
+.guide--blindspot .guide__scale {
+  border-left-color: var(--bs-mist);
+}
+
+.guide--blindspot .guide__scale-md {
+  color: var(--bs-ink);
+}
+
+/* The open page: ink text on a lime pill */
+.guide--blindspot [data-section] .guide__nav li {
+  margin-inline: -0.4cqw;
+  padding: 0.15cqw 0.4cqw;
+  border-radius: 0.3cqw;
+}
+
+.guide--blindspot [data-section="Introduction"] [data-nav="Introduction"],
+.guide--blindspot [data-section="Logo"] [data-nav="Logo"],
+.guide--blindspot [data-section="Color"] [data-nav="Color"],
+.guide--blindspot [data-section="Typography"] [data-nav="Typography"],
+.guide--blindspot [data-section="Illustration"] [data-nav="Illustration"],
+.guide--blindspot [data-section="Applications"] [data-nav="Applications"] {
+  background: var(--bs-lime);
+  color: var(--bs-ink);
+}
+
+/* Cover: the headline, the wordmark, and the swirl from the mark in the corner */
+.bs-cover {
+  overflow: hidden;
+  background: var(--bs-ink);
+  color: #fff;
+}
+
+.bs-cover__title {
+  position: absolute;
+  top: 7.5cqw;
+  left: 6cqw;
+  width: 44cqw;
+  font-size: 6.4cqw;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.bs-cover__title span {
+  color: var(--bs-lime);
+}
+
+.bs-cover__logo {
+  position: absolute;
+  bottom: 6cqw;
+  left: 6cqw;
+  width: 12cqw;
+  height: auto;
+}
+
+.bs-cover__swirl {
+  position: absolute;
+  top: 12cqw;
+  right: -4cqw;
+  width: 30cqw;
+  height: auto;
+  rotate: 150deg;
+}
+
+/* Introduction: lime, with the wordmark and the title */
+.bs-intro {
+  justify-content: space-between;
+  background: var(--bs-lime);
+  color: var(--bs-ink);
+}
+
+.bs-intro .guide__date {
+  color: var(--bs-ink);
+  opacity: 0.6;
+}
+
+/* Faint one-line doodles scattered over the whole page, drawn like the mascots */
+.bs-intro {
+  position: relative;
+  overflow: hidden;
+}
+
+.bs-intro__doodles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.bs-intro__logo,
+.bs-intro .guide__display {
+  position: relative;
+}
+
+.bs-intro__logo {
+  width: 22cqw;
+  height: auto;
+}
+
+/* Logo tiles */
+.bs-tile--lime { grid-row: span 2; background: var(--bs-lime); }
+.bs-tile--ink { background: var(--bs-ink); }
+.bs-tile--lilac { background: var(--bs-lilac); }
+.bs-tile--lime img { width: 48%; }
+
+/* Palette: two rows of four, light over deep */
+.bs-swatches {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6cqw;
+}
+
+.bs-swatch {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.9cqw;
+  border-radius: 0.5cqw;
+  background: var(--sw);
+  box-shadow: inset 0 0 0 1px rgb(23 34 33 / 0.08);
+  color: var(--bs-ink);
+  font-size: 0.85cqw;
+}
+
+.bs-swatch:nth-child(4),
+.bs-swatch:nth-child(6),
+.bs-swatch:nth-child(8) {
+  color: #fff;
+}
+
+/* Illustration: the three characters on their colours */
+.bs-chars {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8cqw;
+}
+
+.bs-char {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 0.5cqw;
+}
+
+.bs-char img {
+  width: 70%;
+  height: auto;
+}
+
+/* Two of the characters face the other way in the deck */
+.bs-char .bs-flip {
+  scale: -1 1;
+}
+
+.bs-char--paper { background: var(--bs-paper); }
+.bs-char--lime { background: var(--bs-lime); }
+.bs-char--lilac { background: var(--bs-lilac); }
+
+/* Applications: the website, a social post and a type poster */
+.bs-apps {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 0.8cqw;
+  min-height: 0;
+}
+
+.bs-app {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: 0.5cqw;
+  object-fit: cover;
+  object-position: top;
+}
+
+.bs-poster {
+  display: flex;
+  align-items: flex-end;
+  padding: 1.4cqw;
+  background: var(--bs-lilac);
+  color: var(--bs-ink);
+  font-size: 2.2cqw;
+  line-height: 1.05;
+}
+
+.bs-app:not(.bs-poster) {
+  outline: 1px solid var(--bs-mist);
+  outline-offset: -1px;
+}
+
+.bs-poster b {
+  color: #472b4e;
+  font-weight: inherit;
+}

@@ -1,4 +1,4 @@
-// The "Your brand" moodboard loops only while it is on screen.
+// CSS-only loops (the "Your brand" moodboard, the website demo) play only while on screen.
 export function initMoodboard() {
   const boards = document.querySelectorAll("[data-moodboard]");
   if (!boards.length) return;

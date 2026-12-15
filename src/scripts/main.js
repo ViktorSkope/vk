@@ -11,6 +11,7 @@ import { initGuides } from "./guide.js";
 import { initConnections } from "./connections.js";
 import { initMoodboard } from "./moodboard.js";
 import { initRecipeFlow } from "./recipe-flow.js";
+import { initCli, initGuideStills } from "./cli.js";
 
 initNav();
 initCookieConsent();
@@ -27,6 +28,8 @@ initGuides();
 initConnections();
 initMoodboard();
 initRecipeFlow();
+initGuideStills();
+initCli();
 
 // Arriving from another page's "Lets Talk" (/#contact): make sure the form is in view,
 // even when the browser skips its own jump because the page is still settling.

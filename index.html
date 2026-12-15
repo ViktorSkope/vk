@@ -196,14 +196,14 @@
                 <div class="mb-vignette"></div>
               </div>
             </div>
-            <div class="process__pair">
+            <div class="process__pair process__pair--pictures">
               <div class="process__cell">
                 <p class="process__note">We start with references and conversations: what your customers value, and what sets you apart.</p>
-                <div class="placeholder process__placeholder">Image placeholder</div>
+                <img class="process__img process__img--contain" src="/images/process/complex-simple.webp" alt="Two diagrams. Complex: four boxes joined by arrows that loop back on each other. Simple: two lime boxes with one arrow between them." width="900" height="781" loading="lazy" decoding="async" />
               </div>
               <div class="process__cell">
                 <p class="process__note">You approve the direction on stylescapes, boards that tell your brand's story. Once approved, that story is yours.</p>
-                <div class="placeholder process__placeholder">Image placeholder</div>
+                <img class="process__img" src="/images/process/stylescape-blindspot.webp" alt="A stylescape for Blindspot: the headline Build your personal encyclopedia on a dark panel, above three hand-drawn characters on white, lime and lilac." width="1000" height="602" loading="lazy" decoding="async" />
               </div>
             </div>
           </div>
@@ -213,16 +213,28 @@
               <p class="process__statement">The direction, written down <strong>so anyone can follow it.</strong> Your recipe book gives the design its rules and its DNA, so everything new still looks like you.</p>
             </div>
             <div class="process__cell process__cell--media process__cell--bleed">
-              <div class="recipe-flow" data-recipe-flow role="img" aria-label="Pages of the Art with Everyone recipe book flowing past: cover, introduction, logo, colour, typography, photography and applications."></div>
+              <!-- @include guide_blindspot -->
+              <div class="recipe-flow" data-recipe-flow role="img" aria-label="Pages of the Blindspot recipe book flowing past: cover, introduction, logo, colour, typography, illustration and applications."></div>
             </div>
             <div class="process__pair">
               <div class="process__cell">
                 <p class="process__note">For your marketing team, a simple guidebook: what to use, where, and why.</p>
-                <div class="placeholder process__placeholder">Image placeholder</div>
+                <div class="process__img process__frame" data-guide-still="blindspot" data-page="Illustration" role="img" aria-label="The Illustration page of the Blindspot recipe book: three one-line characters on paper, lime and lilac."></div>
               </div>
               <div class="process__cell">
                 <p class="process__note">For your AI tools, a CLI agents can read, so they work from the same rules as your team.</p>
-                <div class="placeholder process__placeholder">Image placeholder</div>
+                <div class="process__img cli" role="img" aria-label="A terminal where someone asks an agent for a Blindspot waitlist post, and the agent reads the recipe book's colour, type and illustration rules before drafting it.">
+                  <div class="cli__bar" aria-hidden="true"><span></span><span></span><span></span><p>recipe-book / blindspot</p></div>
+<pre class="cli__screen" data-cli aria-hidden="true">&gt; Make a waitlist post for Blindspot, on brand
+● Reading the Blindspot recipe book
+  ├ color         lime #DAFF5C, ink #172221
+  ├ typography    Outfit, −4% on headlines
+  └ illustration  one line, a soft fill
+● Drafting a 1080 × 1080 post
+  headline  "Out of sight, but never #out of mind."
+  character lilac, mid-thought
+✓ Ready. Every rule from the recipe book</pre>
+                </div>
               </div>
             </div>
           </div>
@@ -231,13 +243,38 @@
             <div class="process__cell">
               <p class="process__statement">The same rules, <strong>built into your website or product.</strong> We add a layer of visual context on top of the guidelines, so every screen feels like the rest of your brand.</p>
             </div>
-            <div class="process__cell process__cell--media">
-              <div class="placeholder process__placeholder">Image placeholder</div>
+            <div class="process__cell process__cell--media process__cell--bleed">
+              <div class="site-demo" data-moodboard role="img" aria-label="The Blindspot website in a browser window. A cursor clicks Start Capturing Smarter Notes, scrolls through the smart notes and how it works sections, and joins the waitlist.">
+                <div class="sd-window" aria-hidden="true">
+                  <div class="sd-bar"><span></span><span></span><span></span><p class="sd-url">Blindspot</p></div>
+                  <div class="sd-view">
+                    <div class="sd-page">
+                      <img src="/images/blindspot/landing.webp" alt="" width="822" height="2000" loading="lazy" />
+                      <span class="sd-focus"></span>
+                      <span class="sd-joined">✓</span>
+                    </div>
+                    <span class="sd-thumb"></span>
+                  </div>
+                </div>
+                <div class="sd-cursor" aria-hidden="true">
+                  <span class="sd-ripple"></span>
+                  <svg viewBox="0 0 16 20" width="16" height="20"><path d="M1 1v15.5l4.2-4 2.7 6.2 2.6-1.1-2.7-6.1H14z" /></svg>
+                </div>
+              </div>
             </div>
             <div class="process__pair">
               <div class="process__cell">
-                <p class="process__note">Websites built from your recipe book, with every page drawing on the same rules.</p>
-                <div class="placeholder process__placeholder">Image placeholder</div>
+                <p class="process__note">Social posts and graphics made with AI, drawing on your recipe book so each one still looks like you.</p>
+                <div class="process__img carousel" data-moodboard role="img" aria-label="Blindspot social posts sliding past one by one: a scribble above the line We were meant to write what this post was about, but we forgot; one ticked box against a grid of to-dos; and a Venn diagram of notes I write and things I actually remember, meeting at Future you, Rescued.">
+                  <div class="carousel__track" aria-hidden="true">
+                    <img class="carousel__slide" src="/images/blindspot/post-venn.webp" alt="" width="800" height="800" loading="lazy" />
+                    <img class="carousel__slide" src="/images/blindspot/post-forgot.webp" alt="" width="800" height="800" loading="lazy" />
+                    <img class="carousel__slide" src="/images/blindspot/post-todo.webp" alt="" width="800" height="800" loading="lazy" />
+                    <img class="carousel__slide" src="/images/blindspot/post-venn.webp" alt="" width="800" height="800" loading="lazy" />
+                    <img class="carousel__slide" src="/images/blindspot/post-forgot.webp" alt="" width="800" height="800" loading="lazy" />
+                  </div>
+                  <div class="carousel__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                </div>
               </div>
               <div class="process__cell">
                 <p class="process__note">Product journeys reshaped around your vision, your purpose and what your customers need.</p>

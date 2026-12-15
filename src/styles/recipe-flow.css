@@ -1,4 +1,4 @@
-/* "Your recipe book": the guide's pages travel diagonally from bottom left to top right,
+/* "Your recipe book": the guides' pages travel diagonally from bottom left to top right,
    evenly spaced, each a step behind the one before. The page crossing the centre comes into
    focus. Both ends of the path are off the board, so the loop never shows a seam.
    Positions are in board units (cqw), so the scene scales with the cell. */
@@ -48,12 +48,13 @@
   animation-play-state: paused;
 }
 
-/* The path: from below the board on the left to above it on the right.
+/* The path: from below the board on the left to above it on the right, one step
+   (16cqw across, 11cqw up) per page, so adding a guide makes the path longer, not tighter.
    Pages lower on the path are nearer, so they sit on top. */
 @keyframes rf-flow {
-  0% { transform: translate(-32cqw, 52cqw) scale(0.9); z-index: 100; }
+  0% { transform: translate(calc(24cqw - 8cqw * var(--n, 7)), calc(13.5cqw + 5.5cqw * var(--n, 7))) scale(0.9); z-index: 100; }
   50% { transform: translate(24cqw, 13.5cqw) scale(1.04); z-index: 50; }
-  100% { transform: translate(80cqw, -25cqw) scale(0.9); z-index: 0; }
+  100% { transform: translate(calc(24cqw + 8cqw * var(--n, 7)), calc(13.5cqw - 5.5cqw * var(--n, 7))) scale(0.9); z-index: 0; }
 }
 
 @keyframes rf-focus {

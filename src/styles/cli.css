@@ -1,0 +1,162 @@
+/* "Your recipe book" pair: a still of one guide page, and a terminal where an agent works from
+   the same book. Both are sized in their own units (cqw), so they scale with the cell. */
+
+.process__frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  container-type: inline-size;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-tint);
+  background-image: radial-gradient(var(--color-grid-line) 1px, transparent 1.4px);
+  background-size: 4cqw 4cqw;
+}
+
+.process__frame .guide {
+  width: 88%;
+  box-shadow: 0 1.5cqw 4cqw rgb(15 21 29 / 0.12);
+  pointer-events: none;
+}
+
+/* Terminal */
+.cli {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  container-type: inline-size;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-dark);
+  color: rgb(236 236 234 / 0.72);
+}
+
+.cli,
+.cli * {
+  letter-spacing: 0;
+}
+
+.cli__bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 1.4cqw;
+  padding: 2.4cqw 3cqw;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.cli__bar span {
+  width: 2cqw;
+  height: 2cqw;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.16);
+}
+
+.cli__bar p {
+  margin: 0 0 0 1.4cqw;
+  color: rgb(236 236 234 / 0.42);
+  font-family: var(--font-mono);
+  font-size: 2.6cqw;
+}
+
+.cli__screen {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 2.9cqw;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  mask-image: linear-gradient(to bottom, transparent, #000 4cqw);
+  transition: opacity 300ms var(--ease-in-out);
+}
+
+.cli__screen.is-fading {
+  opacity: 0;
+}
+
+@media (scripting: enabled) {
+  .cli__screen:not(.is-ready) {
+    visibility: hidden;
+  }
+}
+
+.cli__text {
+  padding: 3cqw 3cqw 3.5cqw;
+  transition: transform 240ms ease-out;
+}
+
+.cli__line {
+  min-height: 1.55em;
+}
+
+/* The prompt sits in its own field until it is sent */
+.cli__line--prompt {
+  margin-bottom: 1.6cqw;
+  padding: 0.8cqw 1.6cqw;
+  border-radius: 1cqw;
+  background: rgb(255 255 255 / 0.06);
+  color: #ececea;
+  transition: background-color 200ms var(--ease-in-out);
+}
+
+.cli__line--prompt.is-sent {
+  background: transparent;
+}
+
+.cli__seg--caret-mark {
+  color: var(--color-accent);
+}
+
+.cli__seg--step {
+  color: #6b9bf5;
+}
+
+.cli__seg--done {
+  color: #5fd38d;
+}
+
+.cli__line--done {
+  color: #ececea;
+}
+
+.cli__seg--tree {
+  color: rgb(236 236 234 / 0.32);
+}
+
+.cli__seg--string {
+  color: #ececea;
+}
+
+.cli__seg--hex {
+  transition: color 200ms var(--ease-in-out);
+}
+
+.cli__swatch {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin: 0 0.3em 0 0.4em;
+  border-radius: 2px;
+  outline: 1px solid rgb(255 255 255 / 0.24);
+  outline-offset: -1px;
+  animation: cli-swatch 200ms var(--ease-in-out);
+}
+
+.cli__caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.15em;
+  background: #ececea;
+  vertical-align: text-bottom;
+  animation: cli-caret 1s steps(2, jump-none) infinite;
+}
+
+@keyframes cli-swatch {
+  from { transform: scale(0); }
+}
+
+@keyframes cli-caret {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}

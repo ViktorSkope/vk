@@ -1,0 +1,226 @@
+/* "Your website or product": the Blindspot site in a neutral browser window. A cursor clicks the
+   main button, scrolls down the page, looks over the features and joins the waitlist, then the page
+   scrolls back to the top. Board units are cqw (the board is 52cqw tall). The page image is
+   822 × 2000, shown 64cqw wide, so 1px of it is 0.0779cqw and it is 155.7cqw tall. */
+.site-demo {
+  --sd-loop: 14s;
+  --sd-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 806 / 419;
+  container-type: inline-size;
+  background-color: var(--color-surface-tint);
+  background-image: radial-gradient(var(--color-grid-line) 1px, transparent 1.4px);
+  background-size: 2.4cqw 2.4cqw;
+}
+
+.site-demo * {
+  animation-duration: var(--sd-loop);
+  animation-iteration-count: infinite;
+  animation-timing-function: var(--sd-ease);
+  animation-play-state: paused;
+}
+
+.site-demo.is-playing * {
+  animation-play-state: running;
+}
+
+/* The window runs off the bottom of the board, so only the top of it is framed */
+.sd-window {
+  position: absolute;
+  top: 4cqw;
+  left: 18cqw;
+  width: 64cqw;
+  height: 52cqw;
+  overflow: hidden;
+  border-radius: 1cqw 1cqw 0 0;
+  background: var(--color-canvas);
+  box-shadow:
+    0 0 0 1px rgb(15 21 29 / 0.08),
+    0 2cqw 5cqw rgb(15 21 29 / 0.12);
+}
+
+.sd-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.7cqw;
+  height: 3.2cqw;
+  padding-inline: 1.4cqw;
+  border-bottom: 1px solid var(--color-hairline);
+  background: var(--color-surface-tint);
+}
+
+.sd-bar span {
+  width: 0.9cqw;
+  height: 0.9cqw;
+  border-radius: 50%;
+  background: var(--color-grid-line);
+}
+
+.sd-url {
+  width: 22cqw;
+  margin: 0 auto;
+  padding: 0.35cqw 0;
+  border-radius: 0.6cqw;
+  background: var(--color-canvas);
+  color: var(--color-muted);
+  font-size: 1.05cqw;
+  line-height: 1.2;
+  text-align: center;
+  transform: translateX(-1.6cqw);
+}
+
+.sd-view {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+}
+
+.sd-page {
+  position: relative;
+  animation-name: sd-scroll;
+}
+
+.sd-page img {
+  display: block;
+  width: 64cqw;
+  height: auto;
+}
+
+/* The email field takes focus, then the button confirms */
+.sd-focus,
+.sd-joined {
+  position: absolute;
+  opacity: 0;
+}
+
+.sd-focus {
+  top: 144.1cqw;
+  left: 19.2cqw;
+  width: 19.3cqw;
+  height: 1.8cqw;
+  border-radius: 0.3cqw;
+  box-shadow: 0 0 0 0.25cqw #daff5c;
+  animation-name: sd-focus;
+}
+
+.sd-joined {
+  display: grid;
+  place-items: center;
+  top: 144.1cqw;
+  left: 39.6cqw;
+  width: 5.2cqw;
+  height: 1.8cqw;
+  border-radius: 0.3cqw;
+  background: #daff5c;
+  color: #172221;
+  font-size: 1.1cqw;
+  animation-name: sd-joined;
+}
+
+.sd-thumb {
+  position: absolute;
+  top: 0.4cqw;
+  right: 0.4cqw;
+  width: 0.5cqw;
+  height: 12.4cqw;
+  border-radius: 1cqw;
+  background: rgb(15 21 29 / 0.22);
+  animation-name: sd-thumb;
+}
+
+/* Cursor: a plain system arrow, positioned in board units from the board's top left */
+.sd-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  animation-name: sd-cursor;
+  pointer-events: none;
+}
+
+.sd-cursor svg {
+  display: block;
+  width: 1.7cqw;
+  height: auto;
+  transform-origin: 1px 1px;
+  fill: var(--color-ink);
+  stroke: var(--color-canvas);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 1px rgb(15 21 29 / 0.25));
+  animation-name: sd-press;
+}
+
+.sd-ripple {
+  position: absolute;
+  top: -1.6cqw;
+  left: -1.6cqw;
+  width: 3.2cqw;
+  height: 3.2cqw;
+  border: 0.2cqw solid var(--color-ink);
+  border-radius: 50%;
+  opacity: 0;
+  animation-name: sd-ripple;
+}
+
+/* Scroll stops: top, smart notes, how it works, the waitlist. Then back up */
+@keyframes sd-scroll {
+  0%, 12% { transform: translateY(0); }
+  28%, 34% { transform: translateY(-60cqw); }
+  48%, 58% { transform: translateY(-95cqw); }
+  68%, 90% { transform: translateY(-110.9cqw); }
+  98%, 100% { transform: translateY(0); }
+}
+
+@keyframes sd-thumb {
+  0%, 12% { transform: translateY(0); }
+  28%, 34% { transform: translateY(17.3cqw); }
+  48%, 58% { transform: translateY(27.3cqw); }
+  68%, 90% { transform: translateY(31.9cqw); }
+  98%, 100% { transform: translateY(0); }
+}
+
+@keyframes sd-cursor {
+  0%, 100% { transform: translate(74cqw, 47cqw); }
+  8%, 13% { transform: translate(49.9cqw, 35.4cqw); }
+  28%, 34% { transform: translate(64.2cqw, 39.1cqw); }
+  48% { transform: translate(49.9cqw, 29cqw); }
+  53%, 58% { transform: translate(68cqw, 30.5cqw); }
+  70%, 75% { transform: translate(46.8cqw, 41.4cqw); }
+  80%, 85% { transform: translate(60.1cqw, 41.4cqw); }
+  96% { transform: translate(74cqw, 47cqw); }
+}
+
+@keyframes sd-press {
+  0%, 9.8%, 11.2%, 72.8%, 74.2%, 82.3%, 83.7%, 100% { transform: scale(1); }
+  10.5%, 73.5%, 83% { transform: scale(0.82); }
+}
+
+@keyframes sd-ripple {
+  0%, 10.4%, 73.4%, 82.9%, 100% { opacity: 0; transform: scale(0.3); }
+  10.5%, 73.5%, 83% { opacity: 0.35; transform: scale(0.3); }
+  13%, 76%, 85.5% { opacity: 0; transform: scale(1); }
+}
+
+@keyframes sd-focus {
+  0%, 73.4%, 92%, 100% { opacity: 0; }
+  74%, 91% { opacity: 1; }
+}
+
+@keyframes sd-joined {
+  0%, 83.2%, 93%, 100% { opacity: 0; }
+  84%, 92% { opacity: 1; }
+}
+
+/* Reduced motion: the top of the page, no cursor */
+@media (prefers-reduced-motion: reduce) {
+  .site-demo * {
+    animation: none !important;
+  }
+
+  .sd-cursor {
+    display: none;
+  }
+}

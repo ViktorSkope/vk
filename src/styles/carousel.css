@@ -1,0 +1,88 @@
+/* "Your website or product": Blindspot's social posts as a carousel. One post sits in the centre
+   with its neighbours peeking in; every 3s the track slides one post along. The track repeats its
+   ends (last, first, second, third, first), so the jump back at the end of the loop is invisible.
+   Sizes are in cqw: a post is 42cqw square and each step is 45cqw. */
+.carousel {
+  --cr-loop: 9s;
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-tint);
+  background-image: radial-gradient(var(--color-grid-line) 1px, transparent 1.4px);
+  background-size: 4cqw 4cqw;
+}
+
+.carousel__track {
+  position: absolute;
+  top: 3.6cqw;
+  left: 29cqw;
+  display: flex;
+  gap: 3cqw;
+  animation: cr-slide var(--cr-loop) cubic-bezier(0.65, 0, 0.35, 1) infinite paused;
+}
+
+.carousel__slide {
+  flex: none;
+  width: 42cqw;
+  height: 42cqw;
+  border-radius: 0.8cqw;
+  box-shadow:
+    0 0 0 1px rgb(15 21 29 / 0.06),
+    0 1.5cqw 4cqw rgb(15 21 29 / 0.12);
+}
+
+.carousel__dots {
+  position: absolute;
+  bottom: 2.4cqw;
+  left: 50%;
+  display: flex;
+  gap: 1.2cqw;
+  translate: -50% 0;
+}
+
+.carousel__dots span {
+  width: 1.4cqw;
+  height: 1.4cqw;
+  border-radius: 1cqw;
+  background: rgb(15 21 29 / 0.18);
+  animation: cr-dot var(--cr-loop) var(--ease-in-out) infinite paused;
+}
+
+.carousel__dots span:nth-child(2) { animation-delay: calc(var(--cr-loop) / -3 * 2); }
+.carousel__dots span:nth-child(3) { animation-delay: calc(var(--cr-loop) / -3); }
+
+.carousel.is-playing .carousel__track,
+.carousel.is-playing .carousel__dots span {
+  animation-play-state: running;
+}
+
+/* Starts on the first post (second in the track) and ends on its copy */
+@keyframes cr-slide {
+  0%, 28% { transform: translateX(-45cqw); }
+  33%, 61% { transform: translateX(-90cqw); }
+  66%, 94% { transform: translateX(-135cqw); }
+  100% { transform: translateX(-180cqw); }
+}
+
+/* The active dot stretches into a pill */
+@keyframes cr-dot {
+  0%, 30%, 97%, 100% { width: 3.6cqw; background: var(--color-ink); }
+  33%, 94% { width: 1.4cqw; background: rgb(15 21 29 / 0.18); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel__track,
+  .carousel__dots span {
+    animation: none;
+  }
+
+  .carousel__track {
+    transform: translateX(-45cqw);
+  }
+
+  .carousel__dots span:first-child {
+    width: 3.6cqw;
+    background: var(--color-ink);
+  }
+}
