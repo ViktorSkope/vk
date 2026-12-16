@@ -1,0 +1,302 @@
+/* "Your website or product": a peek at the Blindspot app in a desktop window (see peek.js).
+   Rebuilt in HTML from their app screens, in their palette and Outfit. Sizes are in cqw. */
+.peek {
+  --pk-ink: #172221;
+  --pk-slate: #606a69;
+  --pk-mist: #d2d5d4;
+  --pk-paper: #f3f4f4;
+  --pk-lime: #daff5c;
+  --pk-lime-soft: #ecffaa;
+  --pk-lilac: #e4d1fe;
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-tint);
+  background-image: radial-gradient(var(--color-grid-line) 1px, transparent 1.4px);
+  background-size: 4cqw 4cqw;
+  color: var(--pk-ink);
+  font-family: 'Outfit', var(--font-ui);
+}
+
+.peek img {
+  display: block;
+  height: auto;
+}
+
+/* Laptop window */
+.pk-desk {
+  position: absolute;
+  top: 4cqw;
+  left: 5cqw;
+  display: flex;
+  flex-direction: column;
+  width: 90cqw;
+  height: 44cqw;
+  overflow: hidden;
+  border-radius: 1.4cqw;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(23 34 33 / 0.08),
+    0 2cqw 5cqw rgb(23 34 33 / 0.12);
+}
+
+.pk-bar {
+  display: flex;
+  flex: none;
+  gap: 0.8cqw;
+  align-items: center;
+  height: 3.4cqw;
+  padding-inline: 1.6cqw;
+  border-bottom: 1px solid var(--pk-mist);
+  background: var(--pk-paper);
+}
+
+.pk-bar span {
+  width: 1cqw;
+  height: 1cqw;
+  border-radius: 50%;
+  background: var(--pk-mist);
+}
+
+.pk-app {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 16cqw 1fr;
+  min-height: 0;
+}
+
+.pk-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6cqw;
+  padding: 1.8cqw 1.2cqw;
+  background: var(--pk-paper);
+  font-size: 1.3cqw;
+}
+
+.pk-side img {
+  width: 8cqw;
+  margin: 0 0 1.4cqw 0.6cqw;
+}
+
+.pk-side p {
+  padding: 0.7cqw 0.8cqw;
+  border-radius: 0.6cqw;
+  color: var(--pk-slate);
+}
+
+.pk-side .is-on {
+  background: #fff;
+  color: var(--pk-ink);
+  box-shadow: 0 0 0 1px var(--pk-mist);
+}
+
+/* Main area: notes on the app's faint grid, the note field at the bottom */
+.pk-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4cqw;
+  min-height: 0;
+  padding: 1.6cqw;
+  background-image:
+    linear-gradient(var(--pk-paper) 1px, transparent 1px),
+    linear-gradient(90deg, var(--pk-paper) 1px, transparent 1px);
+  background-size: 4.4cqw 4.4cqw;
+}
+
+.pk-feed {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1cqw;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.pk-note {
+  max-width: 44cqw;
+  padding: 1.1cqw 1.3cqw;
+  border-radius: 0.8cqw;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--pk-mist),
+    0 0.6cqw 1.6cqw rgb(23 34 33 / 0.06);
+  font-size: 1.3cqw;
+  line-height: 1.75;
+}
+
+.pk-note time {
+  display: block;
+  margin-top: 0.4cqw;
+  color: var(--pk-slate);
+  font-size: 1.05cqw;
+  line-height: 1.3;
+}
+
+.pk-tag {
+  padding: 0.15em 0.35em;
+  border-radius: 0.3em;
+  background: var(--pk-lime-soft);
+  white-space: nowrap;
+}
+
+.pk-tag--slash {
+  background: var(--pk-lilac);
+}
+
+/* Note and question fields */
+.pk-input {
+  position: relative;
+  flex: none;
+  min-height: 5.4cqw;
+  padding: 1.1cqw 4.4cqw 1.1cqw 1.3cqw;
+  border-radius: 0.8cqw;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--pk-mist);
+  font-size: 1.3cqw;
+  line-height: 1.75;
+  transition: box-shadow 200ms var(--ease-in-out);
+}
+
+.pk-input.is-typing {
+  box-shadow: 0 0 0 1px var(--pk-ink);
+}
+
+.pk-ph {
+  color: var(--pk-slate);
+  opacity: 0.7;
+}
+
+.pk-input.is-typing .pk-ph {
+  display: none;
+}
+
+.pk-typed::after {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 1.1em;
+  margin-left: 1px;
+  background: var(--pk-ink);
+  vertical-align: text-bottom;
+  opacity: 0;
+}
+
+.pk-input.is-typing .pk-typed::after {
+  opacity: 1;
+}
+
+.pk-send {
+  position: absolute;
+  right: 0.9cqw;
+  bottom: 0.9cqw;
+  width: 2.8cqw;
+  height: 2.8cqw;
+  border-radius: 0.6cqw;
+  background: var(--pk-ink);
+  transition: transform 120ms var(--ease-in-out), background-color 120ms var(--ease-in-out);
+}
+
+.pk-send::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 0.9cqw;
+  height: 0.9cqw;
+  border-top: 0.2cqw solid #fff;
+  border-right: 0.2cqw solid #fff;
+  translate: -0.15cqw 0.15cqw;
+  rotate: 45deg;
+}
+
+.pk-input.is-sending .pk-send {
+  background: var(--pk-lime);
+  transform: scale(0.88);
+}
+
+.pk-input.is-sending .pk-send::after {
+  border-color: var(--pk-ink);
+}
+
+/* Your question, then Blindspot's answer on ink */
+.pk-q,
+.pk-a,
+.pk-dots {
+  padding: 1.1cqw 1.3cqw;
+  border-radius: 0.8cqw;
+  font-size: 1.3cqw;
+  line-height: 1.75;
+}
+
+.pk-q {
+  align-self: flex-end;
+  max-width: 46cqw;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--pk-mist);
+}
+
+.pk-a {
+  align-self: flex-start;
+  max-width: 50cqw;
+  background: var(--pk-ink);
+  color: #fff;
+}
+
+.pk-a .pk-tag--slash {
+  color: var(--pk-ink);
+}
+
+.pk-dots {
+  display: flex;
+  align-self: flex-start;
+  gap: 0.4cqw;
+  background: var(--pk-ink);
+}
+
+.pk-dots span {
+  width: 0.6cqw;
+  height: 0.6cqw;
+  border-radius: 50%;
+  background: #fff;
+  animation: pk-dot 900ms var(--ease-in-out) infinite;
+}
+
+.pk-dots span:nth-child(2) { animation-delay: 150ms; }
+.pk-dots span:nth-child(3) { animation-delay: 300ms; }
+
+/* New notes and messages rise in */
+.pk-in {
+  animation: pk-in var(--motion-open) var(--ease-in-out) both;
+}
+
+.pk-feed > .pk-in,
+.pk-feed > .pk-q,
+.pk-feed > .pk-a {
+  transition: opacity 300ms var(--ease-in-out);
+}
+
+.peek.is-fading .pk-feed > .pk-in {
+  opacity: 0;
+}
+
+@keyframes pk-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.8cqw) scale(0.98);
+  }
+}
+
+@keyframes pk-dot {
+  0%, 60%, 100% { opacity: 0.35; }
+  30% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pk-in,
+  .pk-dots span {
+    animation: none;
+  }
+}

@@ -9,9 +9,10 @@ import { initSettle } from "./motion.js";
 import { initProcessSteps } from "./process-steps.js";
 import { initGuides } from "./guide.js";
 import { initConnections } from "./connections.js";
-import { initMoodboard } from "./moodboard.js";
+import { initMoodboard, initRepeats } from "./moodboard.js";
 import { initRecipeFlow } from "./recipe-flow.js";
 import { initCli, initGuideStills } from "./cli.js";
+import { initPeek } from "./peek.js";
 
 initNav();
 initCookieConsent();
@@ -29,7 +30,9 @@ initConnections();
 initMoodboard();
 initRecipeFlow();
 initGuideStills();
+initRepeats();
 initCli();
+initPeek();
 
 // Arriving from another page's "Lets Talk" (/#contact): make sure the form is in view,
 // even when the browser skips its own jump because the page is still settling.

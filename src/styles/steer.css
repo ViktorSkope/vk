@@ -1,0 +1,420 @@
+/* "Steering": the team working live in the Blindspot recipe book, FigJam style. Vik retunes the
+   lime on the palette page, Phil pins a rule next to it, and You steer an off-brand output back
+   on brand. Then the scene dips out and starts again. Board units are cqw (the board is 52cqw
+   tall); cursors are positioned from the board's top left. */
+.steer {
+  --st-loop: 13s;
+  --st-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --st-vik: var(--color-avatar-blue);
+  --st-phil: var(--color-avatar-orange);
+  --st-you: var(--color-avatar-green);
+  /* The lime swatch on the palette page (the guide is 58cqw wide at 4cqw, 7cqw) */
+  --sel-top: 22.6cqw;
+  --sel-left: 15.3cqw;
+  --sel-w: 10.9cqw;
+  --sel-h: 10cqw;
+  --sel-cx: 21cqw;
+  --sel-cy: 27.5cqw;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 806 / 419;
+  container-type: inline-size;
+  background-color: var(--color-surface-tint);
+  background-image: radial-gradient(var(--color-grid-line) 1px, transparent 1.4px);
+  background-size: 2.4cqw 2.4cqw;
+}
+
+/* The camera: it follows the work, then travels right to a copy of the board in its opening state.
+   The scene resets out of sight on the way, so the loop never cuts. The dot grid lives on the
+   stage so it moves with the camera */
+.st-stage {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  animation-name: st-cam;
+}
+
+/* The next board along: a still copy of the scene in its opening state */
+.st-copy {
+  inset: 0;
+  transform: translateX(110cqw);
+  animation: none !important;
+}
+
+.st-copy,
+.st-copy * {
+  animation-play-state: paused !important;
+}
+
+.st-stage::before {
+  content: "";
+  position: absolute;
+  inset: -150cqw;
+  background-image: radial-gradient(var(--color-grid-line) 1px, transparent 1.4px);
+  background-size: 2.4cqw 2.4cqw;
+  background-position: 0 0;
+}
+
+.steer *,
+.st-stage {
+  animation-duration: var(--st-loop);
+  animation-iteration-count: infinite;
+  animation-timing-function: var(--st-ease);
+  animation-play-state: paused;
+}
+
+.steer.is-playing *,
+.steer.is-playing .st-stage {
+  animation-play-state: running;
+}
+
+.st-stage > *,
+.st-copy > * {
+  position: absolute;
+  margin: 0;
+}
+
+.st-label {
+  top: 4.4cqw;
+  color: var(--color-muted);
+  font-size: 1.1cqw;
+  line-height: 1;
+}
+
+.st-label--book { left: 4cqw; }
+.st-label--out { left: 68cqw; }
+
+.st-guide {
+  top: 7cqw;
+  left: 4cqw;
+  width: 58cqw;
+}
+
+.st-guide .guide {
+  box-shadow:
+    0 0 0 1px rgb(15 21 29 / 0.06),
+    0 1.2cqw 3cqw rgb(15 21 29 / 0.1);
+}
+
+/* Vik's selection on the lime swatch, with the new value */
+.st-select {
+  top: var(--sel-top);
+  left: var(--sel-left);
+  width: var(--sel-w);
+  height: var(--sel-h);
+  outline: 0.2cqw solid var(--st-vik);
+  opacity: 0;
+  animation-name: st-select;
+}
+
+.st-hex {
+  position: absolute;
+  bottom: calc(100% + 0.6cqw);
+  left: -0.2cqw;
+  padding: 0.35cqw 0.6cqw;
+  border-radius: 0.4cqw;
+  background: var(--st-vik);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 1cqw;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+/* Outputs made from the book */
+.st-out {
+  top: 7cqw;
+  width: 13cqw;
+  height: 13cqw;
+  border-radius: 0.6cqw;
+  box-shadow:
+    0 0 0 1px rgb(15 21 29 / 0.06),
+    0 0.6cqw 1.6cqw rgb(15 21 29 / 0.1);
+}
+
+.st-out--a { left: 68cqw; }
+
+.st-out--b {
+  left: 83cqw;
+  overflow: visible;
+  animation-name: st-press-out;
+}
+
+.st-post {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 1.2cqw;
+  overflow: hidden;
+  border-radius: 0.6cqw;
+}
+
+.st-post p {
+  font-size: 1.6cqw;
+  line-height: 1.05;
+}
+
+/* What came out before steering: off palette, off type */
+.st-post--off {
+  background: #ff8a3d;
+  color: #fff;
+  font-family: Georgia, 'Times New Roman', serif;
+  letter-spacing: 0;
+}
+
+.st-post--on {
+  background: #daff5c;
+  color: #172221;
+  font-family: 'Outfit', var(--font-ui);
+  opacity: 0;
+  animation-name: st-on;
+}
+
+.st-post--on b {
+  color: #472b4e;
+  font-weight: inherit;
+}
+
+.st-badge {
+  position: absolute;
+  top: -0.9cqw;
+  right: -0.6cqw;
+  padding: 0.3cqw 0.6cqw;
+  border-radius: 1cqw;
+  color: #fff;
+  font-size: 0.95cqw;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.st-badge--off {
+  background: #d1453b;
+  animation-name: st-off;
+}
+
+.st-badge--on {
+  background: var(--st-you);
+  opacity: 0;
+  animation-name: st-on;
+}
+
+.st-badge--on::before {
+  content: "✓ ";
+}
+
+/* The rule travels from the book to the output it steers */
+.st-link {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.st-link path {
+  fill: none;
+  stroke: var(--st-you);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-width: 0.25;
+  stroke-linecap: round;
+  animation-name: st-link;
+}
+
+.st-toast {
+  top: 23.5cqw;
+  left: 68cqw;
+  width: 28cqw;
+  padding: 0.8cqw 1cqw;
+  border-radius: 0.6cqw;
+  background: var(--color-ink);
+  color: #fff;
+  font-size: 1.05cqw;
+  line-height: 1.3;
+  opacity: 0;
+  animation-name: st-toast;
+}
+
+/* Phil's sticky: dragged in, then written on */
+.st-sticky {
+  top: 38cqw;
+  left: 5cqw;
+  width: 15cqw;
+  height: 10.5cqw;
+  padding: 1cqw;
+  outline: 0.2cqw solid transparent;
+  background: #ffe27a;
+  color: var(--color-ink);
+  font-size: 1.15cqw;
+  font-weight: 500;
+  line-height: 1.25;
+  rotate: -2deg;
+  box-shadow: 0 0.2cqw 0.6cqw rgb(15 21 29 / 0.1);
+  animation-name: st-sticky;
+}
+
+.st-sticky span {
+  display: block;
+  clip-path: inset(0 100% 0 0);
+  animation-name: st-write;
+}
+
+/* Cursors */
+.st-cursor {
+  top: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.st-cursor svg {
+  width: 1.6cqw;
+  height: auto;
+  transform-origin: 1px 1px;
+  fill: var(--st-hand);
+  stroke: var(--color-canvas);
+  stroke-width: 1.2;
+  filter: drop-shadow(0 1px 1px rgb(15 21 29 / 0.2));
+}
+
+.st-cursor span {
+  margin: 1.6cqw 0 0 -0.2cqw;
+  padding: 0.25em 0.5em;
+  border-radius: var(--radius-default);
+  background: var(--st-hand);
+  color: var(--color-on-primary);
+  font-size: 1.1cqw;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.st-cursor--vik { --st-hand: var(--st-vik); animation-name: st-vik; }
+.st-cursor--phil { --st-hand: var(--st-phil); animation-name: st-phil; }
+.st-cursor--you { --st-hand: var(--st-you); animation-name: st-you; }
+.st-cursor--vik svg { animation-name: st-press-vik; }
+.st-cursor--phil svg { animation-name: st-press-phil; }
+.st-cursor--you svg { animation-name: st-press-you; }
+
+/* Camera: the palette, Vik's swatch, Phil's sticky, the link to the outputs, the steered post,
+   then on to the right, to the next copy of the board (see moodboard.js). It ends framed exactly
+   as it starts, 110cqw along, so the loop reads as one board repeating to the right */
+@keyframes st-cam {
+  0% { transform: translate(8.75cqw, -6.5cqw) scale(1.25); }
+  8%, 26% { transform: translate(14cqw, -11.5cqw) scale(1.5); }
+  36% { transform: translate(11cqw, -23.4cqw) scale(1.3); }
+  46%, 55% { transform: translate(30.5cqw, -38.5cqw) scale(1.5); }
+  62% { transform: translate(-16cqw, -0.4cqw) scale(1.1); }
+  70%, 84% { transform: translate(-73cqw, 0.5cqw) scale(1.5); }
+  100% { transform: translate(-128.75cqw, -6.5cqw) scale(1.25); }
+}
+
+/* Vik: selects the lime swatch and sets its value */
+@keyframes st-vik {
+  0%, 99.6%, 100% { transform: translate(30cqw, 46cqw); }
+  9%, 28% { transform: translate(var(--sel-cx), var(--sel-cy)); }
+  36%, 99.5% { transform: translate(47cqw, 40cqw); }
+}
+
+@keyframes st-press-vik {
+  0%, 9%, 10.6%, 100% { transform: scale(1); }
+  9.8% { transform: scale(0.85); }
+}
+
+@keyframes st-select {
+  0%, 9.8%, 30%, 100% { opacity: 0; }
+  10.2%, 29% { opacity: 1; }
+}
+
+/* Phil: drags a sticky onto the board next to the palette, then writes the rule */
+@keyframes st-phil {
+  0%, 22%, 99.6%, 100% { transform: translate(94cqw, 50cqw); }
+  30%, 32% { transform: translate(62cqw, 48.5cqw); }
+  44%, 46% { transform: translate(8cqw, 39.5cqw); }
+  50% { transform: translate(14cqw, 42cqw); }
+  54% { transform: translate(18cqw, 44.5cqw); }
+  62%, 99.5% { transform: translate(26cqw, 49cqw); }
+}
+
+@keyframes st-press-phil {
+  0%, 30.5%, 45%, 100% { transform: scale(1); }
+  31.5%, 44% { transform: scale(0.85); }
+}
+
+@keyframes st-sticky {
+  0%, 31.5%, 99.6%, 100% { transform: translate(54cqw, 9cqw); outline-color: transparent; }
+  32% { transform: translate(54cqw, 9cqw); outline-color: var(--st-phil); box-shadow: 0 1.2cqw 2.4cqw rgb(15 21 29 / 0.22); }
+  44% { transform: translate(0, 0); outline-color: var(--st-phil); box-shadow: 0 1.2cqw 2.4cqw rgb(15 21 29 / 0.22); }
+  45.5%, 99.5% { transform: translate(0, 0); outline-color: transparent; }
+}
+
+@keyframes st-write {
+  0%, 46%, 99.6%, 100% { clip-path: inset(0 100% 0 0); }
+  56%, 99.5% { clip-path: inset(0 0 0 0); }
+}
+
+/* You: steer the off-brand output back to the book */
+@keyframes st-you {
+  0%, 48%, 99.6%, 100% { transform: translate(80cqw, 40cqw); }
+  60%, 64% { transform: translate(89cqw, 14cqw); }
+  74%, 99.5% { transform: translate(80cqw, 32cqw); }
+}
+
+@keyframes st-press-you {
+  0%, 61%, 63%, 100% { transform: scale(1); }
+  62% { transform: scale(0.85); }
+}
+
+@keyframes st-press-out {
+  0%, 61.5%, 63.5%, 100% { transform: scale(1); }
+  62.3% { transform: scale(0.97); }
+}
+
+@keyframes st-link {
+  0%, 56%, 99.6%, 100% { stroke-dashoffset: 1; opacity: 1; }
+  62%, 99.5% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes st-on {
+  0%, 62%, 99.6%, 100% { opacity: 0; }
+  64%, 99.5% { opacity: 1; }
+}
+
+@keyframes st-off {
+  0%, 62%, 99.6%, 100% { opacity: 1; }
+  64%, 99.5% { opacity: 0; }
+}
+
+@keyframes st-toast {
+  0%, 66%, 99.6%, 100% { opacity: 0; transform: translateY(0.6cqw); }
+  69%, 99.5% { opacity: 1; transform: translateY(0); }
+}
+
+/* Reduced motion: the finished, steered board without people moving around it */
+@media (prefers-reduced-motion: reduce) {
+  .steer *,
+  .st-stage {
+    animation: none !important;
+  }
+
+  .st-cursor,
+  .st-select,
+  .st-badge--off,
+  .st-link {
+    display: none;
+  }
+
+  .st-sticky span {
+    clip-path: none;
+  }
+
+  .st-post--on,
+  .st-badge--on,
+  .st-toast {
+    opacity: 1;
+  }
+}
